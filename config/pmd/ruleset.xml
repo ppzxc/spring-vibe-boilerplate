@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="Main code" xmlns="http://pmd.sourceforge.net/ruleset/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+  <description>Every PMD Java rule fails the build. A rule is excluded only when it contradicts another enabled rule, cannot apply or asks for an old style, and the comment above it gives the reason.</description>
+
+  <rule ref="category/java/bestpractices.xml">
+    <!-- Contradicts the Error Prone check YodaCondition. NullAway already rejects a null receiver. -->
+    <exclude name="LiteralsFirstInComparisons"/>
+  </rule>
+
+  <rule ref="category/java/codestyle.xml">
+    <!-- Contradicts PrematureDeclaration and VariableDeclarationUsageDistance. -->
+    <exclude name="LocalVariableDeclarationShouldBeAtStartOfBlock"/>
+    <!-- Old style. A guard clause that returns early keeps the code flat. -->
+    <exclude name="OnlyOneReturn"/>
+    <!-- Old style. The default constructor of Java is enough. -->
+    <exclude name="AtLeastOneConstructor"/>
+    <!-- Old style. The absence of a modifier already says package-private. -->
+    <exclude name="CommentDefaultAccessModifier"/>
+    <exclude name="UseExplicitTypes"/>
+    <exclude name="ShortVariable"/>
+  </rule>
+  <!-- The Error Prone check Varifier requires var where the right side names the type: a constructor, a cast,
+       a static factory, a builder or an unused variable. This rule forbids var everywhere else. -->
+  <rule ref="category/java/codestyle.xml/UseExplicitTypes">
+    <properties>
+      <property name="allowCtors" value="true"/>
+      <property name="allowCasts" value="true"/>
+      <property name="violationSuppressXPath">
+        <value><![CDATA[
+self::LocalVariableDeclaration/VariableDeclarator[
+  VariableId[@Name = ('_', 'unused')]
+  or MethodCall[TypeExpression and matches(@MethodName, '^(new|create|of)')]
+  or MethodCall[starts-with(@MethodName, 'build')]//MethodCall[matches(@MethodName, '^(builder|newBuilder)')]
+  or MethodCall[starts-with(@MethodName, 'build')]//ConstructorCall/ClassType[starts-with(@SimpleName, 'Builder')]
+]
+        ]]></value>
+      </property>
+    </properties>
+  </rule>
+  <!-- "id" is a domain word. -->
+  <rule ref="category/java/codestyle.xml/ShortVariable">
+    <properties>
+      <property name="minimum" value="2"/>
+    </properties>
+  </rule>
+
+  <rule ref="category/java/design.xml"/>
+
+  <rule ref="category/java/documentation.xml">
+    <!-- They ask for comments, which the task checkComments forbids. -->
+    <exclude name="CommentRequired"/>
+    <exclude name="UncommentedEmptyConstructor"/>
+    <exclude name="UncommentedEmptyMethodBody"/>
+  </rule>
+
+  <rule ref="category/java/errorprone.xml"/>
+
+  <rule ref="category/java/multithreading.xml"/>
+
+  <rule ref="category/java/performance.xml"/>
+
+  <rule ref="category/java/security.xml"/>
+</ruleset>

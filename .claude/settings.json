@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "ask": [
+      "Edit(/build-logic/**)",
+      "Edit(/config/**)",
+      "Edit(/boilerplate/boilerplate-architecture-test/**)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/hooks/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-dangerous-git.sh\"" },
+          { "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/protect-rules.sh\"" }
+        ]
+      }
+    ]
+  }
+}

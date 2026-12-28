@@ -1,43 +1,38 @@
-# Gradle
-.gradle/
+.gradle
+.env
+.env.*
 build/
 !gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
 
-# IDE
-.idea/
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
 *.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
 .vscode/
-*.class
-
-# Logs
-*.log
-logs/
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Secrets
-.env
-*.env.local
-*.pem
-*.key
-credentials.json
-*.p12
-*.jks
-
-# Claude Code local settings (developer-specific)
-.claude/settings.local.json
-
-# AI brainstorming & planning artifacts
-docs/superpowers/
-docs/plans/
-docs/specs/
-
-# AI context map
-.context-map.md
-
-# Git worktrees
-.worktrees/
-.lefthook/
-lefthook-local.yml

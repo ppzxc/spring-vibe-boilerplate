@@ -1,170 +1,47 @@
 [versions]
-# plugins
-org-springframework-boot = "4.0.6"
-org-springframework-modulith = "2.0.6"
-com-diffplug-spotless = "8.4.0"
-org-openrewrite-rewrite = "7.30.0"
-com-fizzpod-lefthook = "0.4.0"
-com-google-cloud-tools-jib = "3.4.4"
-net-ltgt-errorprone = "5.1.0"
-com-google-protobuf-plugin = "0.9.6"
+java = "25"
+spring-boot = "4.2.1"
+archunit = "1.5.1"
+cpd-plugin = "4.0"
+errorprone = "2.54.0"
+errorprone-plugin = "5.2.0"
+findsecbugs = "1.14.0"
+jacoco = "0.8.16"
+jqwik = "1.10.2"
+jspecify = "1.0.1"
+nullaway = "0.14.4"
+palantir-java-format = "2.103.0"
+pitest = "1.31.1"
+pitest-junit5-plugin = "1.2.3"
+pitest-plugin = "1.19.0"
+pmd = "7.30.0"
+qodana-plugin = "2026.3.4"
+spotbugs = "4.10.5"
+spotbugs-plugin = "6.5.15"
+spotless-plugin = "8.12.0"
 
-# tools
-com-google-googlejavaformat = "1.35.0"
-com-puppycrawl-tools-checkstyle = "10.21.4"
-
-# openrewrite recipes
-org-openrewrite-recipe-static-analysis = "2.32.0"
-org-openrewrite-recipe-migrate-java = "3.32.1"
-org-openrewrite-recipe-spring = "6.29.0"
-
-org-cyclonedx-bom = "3.2.4"
-
-# jooq
-org-jooq-codegen-gradle = "3.19.30"
-
-# mapstruct
-org-mapstruct = "1.6.3"
-org-projectlombok-mapstruct-binding = "0.2.0"
-
-# libs
-org-awaitility = "4.3.0"
-org-testcontainers-bom = "2.0.4"
-com-navercorp-fixture-monkey = "1.1.19"
-com-google-errorprone-core = "2.49.0"
-com-uber-nullaway = "0.13.2"
-com-tngtech-archunit = "1.4.1"
-org-jspecify = "1.0.0"
-org-checkerframework-checker-qual = "4.0.0"
-org-springdoc-openapi = "3.0.3"
-io-github-springwolf = "1.12.0"
-io-grpc = "1.80.0"
-com-google-protobuf = "4.34.1"
-io-github-resilience4j = "2.2.0"
-io-jsonwebtoken-jjwt = "0.12.6"
-net-jqwik = "1.9.2"
-info-solidsoft-pitest = "1.19.0"
-spring-cloud-contract = "5.0.2"
-io-rest-assured = "5.5.7"
-
+# Entries without a version are managed by the Spring Boot BOM.
 [libraries]
-# spring boot (common - java label)
-org-springframework-boot-starter = { group = "org.springframework.boot", name = "spring-boot-starter" }
-org-springframework-boot-starter-validation = { group = "org.springframework.boot", name = "spring-boot-starter-validation" }
-org-springframework-boot-starter-json = { group = "org.springframework.boot", name = "spring-boot-starter-json" }
-org-springframework-boot-starter-test = { group = "org.springframework.boot", name = "spring-boot-starter-test" }
-
-# spring boot (adapter-specific)
-org-springframework-boot-starter-web = { group = "org.springframework.boot", name = "spring-boot-starter-web" }
-org-springframework-boot-starter-security = { group = "org.springframework.boot", name = "spring-boot-starter-security" }
-org-springframework-boot-starter-oauth2-resource-server = { group = "org.springframework.boot", name = "spring-boot-starter-oauth2-resource-server" }
-org-springframework-boot-starter-opentelemetry = { group = "org.springframework.boot", name = "spring-boot-starter-opentelemetry", version.ref = "org-springframework-boot" }
-org-springframework-boot-docker-compose = { group = "org.springframework.boot", name = "spring-boot-docker-compose", version.ref = "org-springframework-boot" }
-org-springframework-boot-starter-websocket = { group = "org.springframework.boot", name = "spring-boot-starter-websocket" }
-org-springframework-boot-starter-cache = { group = "org.springframework.boot", name = "spring-boot-starter-cache" }
-com-github-ben-manes-caffeine = { group = "com.github.ben-manes.caffeine", name = "caffeine" }
-org-springframework-boot-starter-actuator = { group = "org.springframework.boot", name = "spring-boot-starter-actuator" }
-org-springframework-boot-starter-webmvc-test = { group = "org.springframework.boot", name = "spring-boot-starter-webmvc-test" }
-org-springframework-security-test = { group = "org.springframework.security", name = "spring-security-test" }
-
-# spring modulith
-org-springframework-modulith-starter-jdbc = { group = "org.springframework.modulith", name = "spring-modulith-starter-jdbc", version.ref = "org-springframework-modulith" }
-org-springframework-modulith-events-api = { group = "org.springframework.modulith", name = "spring-modulith-events-api", version.ref = "org-springframework-modulith" }
-org-springframework-modulith-core = { group = "org.springframework.modulith", name = "spring-modulith-core", version.ref = "org-springframework-modulith" }
-org-springframework-modulith-test = { group = "org.springframework.modulith", name = "spring-modulith-test", version.ref = "org-springframework-modulith" }
-
-# observability
-io-micrometer-tracing-bridge-otel = { group = "io.micrometer", name = "micrometer-tracing-bridge-otel" }
-io-opentelemetry-exporter-otlp = { group = "io.opentelemetry", name = "opentelemetry-exporter-otlp" }
-
-# jwt (Phase 6 IDP 토큰 발급 선행 준비 — 본 Phase 의존 미사용)
-io-jsonwebtoken-jjwt-api = { group = "io.jsonwebtoken", name = "jjwt-api", version.ref = "io-jsonwebtoken-jjwt" }
-io-jsonwebtoken-jjwt-impl = { group = "io.jsonwebtoken", name = "jjwt-impl", version.ref = "io-jsonwebtoken-jjwt" }
-io-jsonwebtoken-jjwt-jackson = { group = "io.jsonwebtoken", name = "jjwt-jackson", version.ref = "io-jsonwebtoken-jjwt" }
-
-# api documentation
-org-springdoc-openapi-starter-webmvc-api = { group = "org.springdoc", name = "springdoc-openapi-starter-webmvc-api", version.ref = "org-springdoc-openapi" }
-io-github-springwolf-stomp = { group = "io.github.springwolf", name = "springwolf-stomp", version.ref = "io-github-springwolf" }
-io-github-springwolf-ui = { group = "io.github.springwolf", name = "springwolf-ui", version.ref = "io-github-springwolf" }
-
-# grpc / protobuf (확장용, proto 라벨 모듈에서 사용)
-io-grpc-netty-shaded = { group = "io.grpc", name = "grpc-netty-shaded", version.ref = "io-grpc" }
-io-grpc-protobuf = { group = "io.grpc", name = "grpc-protobuf", version.ref = "io-grpc" }
-io-grpc-stub = { group = "io.grpc", name = "grpc-stub", version.ref = "io-grpc" }
-com-google-protobuf-protoc = { group = "com.google.protobuf", name = "protoc", version.ref = "com-google-protobuf" }
-io-grpc-protoc-gen-grpc-java = { group = "io.grpc", name = "protoc-gen-grpc-java", version.ref = "io-grpc" }
-
-# jooq
-org-springframework-boot-starter-jooq = { group = "org.springframework.boot", name = "spring-boot-starter-jooq", version.ref = "org-springframework-boot" }
-org-springframework-boot-starter-jdbc = { group = "org.springframework.boot", name = "spring-boot-starter-jdbc" }
-org-jooq-meta-extensions = { group = "org.jooq", name = "jooq-meta-extensions", version.ref = "org-jooq-codegen-gradle" }
-
-# database
-com-h2database-h2 = { group = "com.h2database", name = "h2" }
-org-postgresql-postgresql = { group = "org.postgresql", name = "postgresql" }
-org-springframework-boot-starter-flyway = { group = "org.springframework.boot", name = "spring-boot-starter-flyway", version.ref = "org-springframework-boot" }
-org-flywaydb-flyway-database-postgresql = { group = "org.flywaydb", name = "flyway-database-postgresql" }
-
-# testcontainers (BOM)
-org-testcontainers-junit-jupiter = { group = "org.testcontainers", name = "testcontainers-junit-jupiter" }
-org-testcontainers-postgresql = { group = "org.testcontainers", name = "testcontainers-postgresql" }
-
-# mapstruct
-org-mapstruct = { group = "org.mapstruct", name = "mapstruct", version.ref = "org-mapstruct" }
-org-mapstruct-processor = { group = "org.mapstruct", name = "mapstruct-processor", version.ref = "org-mapstruct" }
-org-projectlombok-mapstruct-binding = { group = "org.projectlombok", name = "lombok-mapstruct-binding", version.ref = "org-projectlombok-mapstruct-binding" }
-
-# lombok
-org-projectlombok-lombok = { group = "org.projectlombok", name = "lombok" }
-org-slf4j-api = { group = "org.slf4j", name = "slf4j-api" }
-
-# null safety
-org-jspecify = { group = "org.jspecify", name = "jspecify", version.ref = "org-jspecify" }
-
-# errorprone + nullaway
-com-google-errorprone-core = { group = "com.google.errorprone", name = "error_prone_core", version.ref = "com-google-errorprone-core" }
-com-google-errorprone-annotations = { group = "com.google.errorprone", name = "error_prone_annotations", version.ref = "com-google-errorprone-core" }
-com-uber-nullaway = { group = "com.uber.nullaway", name = "nullaway", version.ref = "com-uber-nullaway" }
-org-checkerframework-checker-qual = { group = "org.checkerframework", name = "checker-qual", version.ref = "org-checkerframework-checker-qual" }
-
-# testcontainers (BOM)
-org-testcontainers-bom = { group = "org.testcontainers", name = "testcontainers-bom", version.ref = "org-testcontainers-bom" }
-
-# test utilities
-# JUnit / AssertJ / Mockito — Spring Boot BOM 관리, version 없음
-org-junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter" }
-org-assertj-core = { group = "org.assertj", name = "assertj-core" }
-org-mockito-core = { group = "org.mockito", name = "mockito-core" }
-org-mockito-junit-jupiter = { group = "org.mockito", name = "mockito-junit-jupiter" }
-# junit-platform-launcher — Spring Boot BOM(spring-boot-dependencies → junit-bom) 관리
-org-junit-platform-launcher = { group = "org.junit.platform", name = "junit-platform-launcher" }
-org-awaitility = { group = "org.awaitility", name = "awaitility", version.ref = "org-awaitility" }
-com-tngtech-archunit-junit5 = { group = "com.tngtech.archunit", name = "archunit-junit5", version.ref = "com-tngtech-archunit" }
-com-navercorp-fixture-monkey-starter = { group = "com.navercorp.fixturemonkey", name = "fixture-monkey-starter", version.ref = "com-navercorp-fixture-monkey" }
-
-# resilience4j
-io-github-resilience4j-circuitbreaker = { group = "io.github.resilience4j", name = "resilience4j-circuitbreaker", version.ref = "io-github-resilience4j" }
-io-github-resilience4j-retry = { group = "io.github.resilience4j", name = "resilience4j-retry", version.ref = "io-github-resilience4j" }
-io-github-resilience4j-ratelimiter = { group = "io.github.resilience4j", name = "resilience4j-ratelimiter", version.ref = "io-github-resilience4j" }
-io-github-resilience4j-micrometer = { group = "io.github.resilience4j", name = "resilience4j-micrometer", version.ref = "io-github-resilience4j" }
-net-jqwik = { group = "net.jqwik", name = "jqwik", version.ref = "net-jqwik" }
-spring-cloud-contract-verifier = { group = "org.springframework.cloud", name = "spring-cloud-contract-verifier", version.ref = "spring-cloud-contract" }
-io-rest-assured-spring-mock-mvc = { group = "io.rest-assured", name = "spring-mock-mvc", version.ref = "io-rest-assured" }
-
-# openrewrite recipes
-org-openrewrite-recipe-static-analysis = { group = "org.openrewrite.recipe", name = "rewrite-static-analysis", version.ref = "org-openrewrite-recipe-static-analysis" }
-org-openrewrite-recipe-migrate-java = { group = "org.openrewrite.recipe", name = "rewrite-migrate-java", version.ref = "org-openrewrite-recipe-migrate-java" }
-org-openrewrite-recipe-spring = { group = "org.openrewrite.recipe", name = "rewrite-spring", version.ref = "org-openrewrite-recipe-spring" }
-
-[plugins]
-org-springframework-boot = { id = "org.springframework.boot", version.ref = "org-springframework-boot" }
-com-google-cloud-tools-jib = { id = "com.google.cloud.tools.jib", version.ref = "com-google-cloud-tools-jib" }
-com-diffplug-spotless = { id = "com.diffplug.spotless", version.ref = "com-diffplug-spotless" }
-org-openrewrite-rewrite = { id = "org.openrewrite.rewrite", version.ref = "org-openrewrite-rewrite" }
-com-fizzpod-lefthook = { id = "com.fizzpod.lefthook", version.ref = "com-fizzpod-lefthook" }
-net-ltgt-errorprone = { id = "net.ltgt.errorprone", version.ref = "net-ltgt-errorprone" }
-com-google-protobuf = { id = "com.google.protobuf", version.ref = "com-google-protobuf-plugin" }
-org-jooq-codegen-gradle = { id = "org.jooq.jooq-codegen-gradle", version.ref = "org-jooq-codegen-gradle" }
-org-cyclonedx-bom = { id = "org.cyclonedx.bom", version.ref = "org-cyclonedx-bom" }
-pitest = { id = "info.solidsoft.pitest", version.ref = "info-solidsoft-pitest" }
-spring-cloud-contract = { id = "org.springframework.cloud.contract", version.ref = "spring-cloud-contract" }
+spring-boot-gradle-plugin = { module = "org.springframework.boot:spring-boot-gradle-plugin", version.ref = "spring-boot" }
+spring-boot-autoconfigure = { module = "org.springframework.boot:spring-boot-autoconfigure" }
+spring-boot-starter = { module = "org.springframework.boot:spring-boot-starter" }
+spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
+spring-boot-starter-webmvc = { module = "org.springframework.boot:spring-boot-starter-webmvc" }
+spring-boot-starter-webmvc-test = { module = "org.springframework.boot:spring-boot-starter-webmvc-test" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+assertj-core = { module = "org.assertj:assertj-core" }
+archunit-junit5 = { module = "com.tngtech.archunit:archunit-junit5", version.ref = "archunit" }
+cpd-gradle-plugin = { module = "de.aaschmid.cpd:de.aaschmid.cpd.gradle.plugin", version.ref = "cpd-plugin" }
+errorprone-core = { module = "com.google.errorprone:error_prone_core", version.ref = "errorprone" }
+errorprone-gradle-plugin = { module = "net.ltgt.gradle:gradle-errorprone-plugin", version.ref = "errorprone-plugin" }
+findsecbugs = { module = "com.h3xstream.findsecbugs:findsecbugs-plugin", version.ref = "findsecbugs" }
+jqwik = { module = "net.jqwik:jqwik", version.ref = "jqwik" }
+jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
+nullaway = { module = "com.uber.nullaway:nullaway", version.ref = "nullaway" }
+pitest-gradle-plugin = { module = "info.solidsoft.gradle.pitest:gradle-pitest-plugin", version.ref = "pitest-plugin" }
+pmd-ant = { module = "net.sourceforge.pmd:pmd-ant", version.ref = "pmd" }
+pmd-java = { module = "net.sourceforge.pmd:pmd-java", version.ref = "pmd" }
+qodana-gradle-plugin = { module = "org.jetbrains.qodana:org.jetbrains.qodana.gradle.plugin", version.ref = "qodana-plugin" }
+spotbugs-gradle-plugin = { module = "com.github.spotbugs.snom:spotbugs-gradle-plugin", version.ref = "spotbugs-plugin" }
+spotless-gradle-plugin = { module = "com.diffplug.spotless:spotless-plugin-gradle", version.ref = "spotless-plugin" }

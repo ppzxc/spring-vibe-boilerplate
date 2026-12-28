@@ -1,0 +1,4 @@
+#!/bin/sh
+head -n 1 "$1" | grep -qE '^((feat|fix|refactor|perf|test|docs|style|build|ci|chore|revert)(\([^)]+\))?!?: .+|Merge |Revert |fixup! |squash! )' && exit 0
+echo 'commit message must follow Conventional Commits, e.g. feat(user): add registration' >&2
+exit 1

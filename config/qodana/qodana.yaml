@@ -1,0 +1,32 @@
+version: "1.0"
+linter: qodana-jvm-community
+projectJDK: "25"
+profile:
+  path: profile.yaml
+exclude:
+  # Only the application code is checked. The build itself and the configuration of the tools are not.
+  - name: All
+    paths:
+      - build-logic
+      - config
+      - gradle
+      - gradle.properties
+      - gradlew.bat
+      - .githooks
+  # RepositoriesMode is incubating and Gradle has no stable way to forbid repositories in a module.
+  - name: UnstableApiUsage
+    paths:
+      - settings.gradle.kts
+  # Gradle generates this file.
+  - name: LongLine
+    paths:
+      - gradlew
+  # It contradicts ClassEscapesItsScope for the body of a request, which a public controller method receives.
+  - name: WeakerAccess
+    paths:
+      - boilerplate/boilerplate-adapter-input-http
+  # An auto-configuration that only imports adapters has no body.
+  - name: EmptyClass
+    paths:
+      - boilerplate/boilerplate-adapter-input-http/src/main/java/io/github/ppzxc/boilerplate/adapter/input/http/HttpAdapterAutoConfiguration.java
+      - boilerplate/boilerplate-adapter-output-data/src/main/java/io/github/ppzxc/boilerplate/adapter/output/data/DataAdapterAutoConfiguration.java

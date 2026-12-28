@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+  <!-- Cannot apply: it marks every controller method for a manual audit and does not report a defect. -->
+  <Match>
+    <Bug pattern="SPRING_ENDPOINT"/>
+  </Match>
+  <!-- Cannot apply: it compares with every class name of the JDK, also internal ones. The domain chooses its own words, such as Todo. -->
+  <Match>
+    <Bug pattern="PI_DO_NOT_REUSE_PUBLIC_IDENTIFIERS_CLASS_NAMES"/>
+    <Package name="~.*\.domain(\..*)?"/>
+  </Match>
+</FindBugsFilter>
