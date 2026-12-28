@@ -20,6 +20,11 @@ dependencies {
 	testRuntimeOnly(catalog.findLibrary("junit-platform-launcher").get())
 }
 
+// Spring resolves unnamed @PathVariable and @RequestParam from parameter names.
+tasks.withType<JavaCompile>().configureEach {
+	options.compilerArgs.add("-parameters")
+}
+
 tasks.withType<Test>().configureEach {
 	useJUnitPlatform()
 }
