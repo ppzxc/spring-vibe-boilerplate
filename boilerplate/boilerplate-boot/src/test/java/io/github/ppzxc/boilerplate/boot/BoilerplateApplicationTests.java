@@ -19,7 +19,7 @@ class BoilerplateApplicationTests {
 		assertThat(new String[] {
 			"io.github.ppzxc.boilerplate.application.autoconfigure.ApplicationAutoConfiguration",
 			"io.github.ppzxc.boilerplate.adapter.input.http.HttpAdapterAutoConfiguration",
-			"io.github.ppzxc.boilerplate.adapter.output.persistence.PersistenceAdapterAutoConfiguration",
+			"io.github.ppzxc.boilerplate.adapter.output.data.DataAdapterAutoConfiguration",
 		}).allSatisfy(name -> assertThat(context.containsBean(name)).as(name).isTrue());
 	}
 

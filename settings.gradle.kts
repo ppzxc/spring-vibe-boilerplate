@@ -16,7 +16,7 @@ listOf(
 	"boilerplate-application",
 	"boilerplate-application-autoconfigure",
 	"boilerplate-adapter-input-http",
-	"boilerplate-adapter-output-persistence",
+	"boilerplate-adapter-output-data",
 	"boilerplate-boot",
 ).forEach {
 	include(it)
