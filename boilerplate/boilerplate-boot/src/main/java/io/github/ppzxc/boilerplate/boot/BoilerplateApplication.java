@@ -12,7 +12,7 @@ final class BoilerplateApplication {
     /// Runs the application.
     ///
     /// @param args the command line arguments
-    static void main(final String[] args) {
+    static void main(final String... args) {
         SpringApplication.run(BoilerplateApplication.class, args);
     }
 }

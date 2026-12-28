@@ -18,7 +18,6 @@
     <exclude name="CommentDefaultAccessModifier"/>
     <exclude name="UseExplicitTypes"/>
     <exclude name="ShortVariable"/>
-    <exclude name="LongVariable"/>
   </rule>
   <!-- The Error Prone check Varifier requires var where the right side names the type: a constructor, a cast,
        a static factory, a builder or an unused variable. This rule forbids var everywhere else. -->
@@ -42,12 +41,6 @@ self::LocalVariableDeclaration/VariableDeclarator[
   <rule ref="category/java/codestyle.xml/ShortVariable">
     <properties>
       <property name="minimum" value="2"/>
-    </properties>
-  </rule>
-  <!-- The architecture rules require suffixes such as UseCase and Port. -->
-  <rule ref="category/java/codestyle.xml/LongVariable">
-    <properties>
-      <property name="minimum" value="30"/>
     </properties>
   </rule>
 

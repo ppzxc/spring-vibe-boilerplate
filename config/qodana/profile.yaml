@@ -6,6 +6,8 @@ baseProfile: qodana.recommended
 inspections:
   - group: ALL
     enabled: true
+    # Inspections with the level INFORMATION report nothing, so every inspection gets a level that fails the build.
+    severity: WARNING
 
   # They mark a use of the language or of a normal design, not a defect.
   - inspection: Annotation
@@ -156,3 +158,127 @@ inspections:
   # It contradicts UnnecessaryConstructor.
   - inspection: ClassWithoutConstructor
     enabled: false
+
+  # They propose the older form of the code. Other inspections that are on propose the newer form.
+  - inspection: DiamondCanBeReplacedWithExplicitTypeArguments
+    enabled: false
+  - inspection: EnhancedSwitchBackwardMigration
+    enabled: false
+  - inspection: ImplicitToExplicitClassBackwardMigration
+    enabled: false
+  - inspection: LambdaCanBeReplacedWithAnonymous
+    enabled: false
+  - inspection: LambdaBodyCanBeCodeBlock
+    enabled: false
+  - inspection: LambdaParameterTypeCanBeSpecified
+    enabled: false
+  - inspection: MethodRefCanBeReplacedWithLambda
+    enabled: false
+  - inspection: MigrateFromJavaLangIo
+    enabled: false
+  - inspection: MultiCatchCanBeSplit
+    enabled: false
+  - inspection: OptionalToIf
+    enabled: false
+  - inspection: PatternVariablesCanBeReplacedWithCast
+    enabled: false
+  - inspection: RecordCanBeClass
+    enabled: false
+  - inspection: StreamToLoop
+    enabled: false
+  - inspection: SwitchLabeledRuleCanBeCodeBlock
+    enabled: false
+  - inspection: TextBlockBackwardMigration
+    enabled: false
+  - inspection: TryStatementWithMultipleResources
+    enabled: false
+
+  # They contradict the PMD rules UseShortArrayInitializer, ControlStatementBraces, UseUnderscoresInNumericLiterals, UnnecessaryAnnotationValueElement, UseVarargs and GuardLogStatement.
+  - inspection: ArrayCreationWithoutNewKeyword
+    enabled: false
+  - inspection: SingleStatementInBlock
+    enabled: false
+  - inspection: RemoveLiteralUnderscores
+    enabled: false
+  - inspection: SingleElementAnnotation
+    enabled: false
+  - inspection: VarargParameter
+    enabled: false
+  - inspection: LoggingGuardedByCondition
+    enabled: false
+
+  # They contradict the rule for var that the Error Prone check Varifier and the PMD rule UseExplicitTypes enforce.
+  - inspection: RedundantExplicitVariableType
+    enabled: false
+  - inspection: VariableTypeCanBeExplicit
+    enabled: false
+
+  # It contradicts the formatter Palantir Java Format.
+  - inspection: MISSORTED_IMPORTS
+    enabled: false
+
+  # It contradicts ExplicitThis.
+  - inspection: ImplicitThis
+    enabled: false
+
+  # They mark a use of the language, not a defect. The architecture rules even ask for enums in the domain.
+  - inspection: ConditionalExpression
+    enabled: false
+  - inspection: EnumClass
+    enabled: false
+  - inspection: ForeachStatement
+    enabled: false
+  - inspection: BreakStatement
+    enabled: false
+  - inspection: ContinueStatement
+    enabled: false
+  - inspection: SwitchStatement
+    enabled: false
+  - inspection: ReassignedVariable
+    enabled: false
+  - inspection: ConstantExpression
+    enabled: false
+
+  # It asks for assert, which Java switches off at run time.
+  - inspection: IfCanBeAssertion
+    enabled: false
+
+  # Cannot apply. A comment that gives a reason is not Javadoc.
+  - inspection: ReplaceWithJavadoc
+    enabled: false
+
+  # They contradict UnnecessaryBoxing and UnnecessaryUnboxing, here and in PMD.
+  - inspection: AutoBoxing
+    enabled: false
+  - inspection: AutoUnboxing
+    enabled: false
+
+  # They contradict UnnecessaryThis and UnnecessarilyQualifiedInnerClassAccess.
+  - inspection: UnqualifiedMethodAccess
+    enabled: false
+  - inspection: UnqualifiedInnerClassAccess
+    enabled: false
+
+  # It contradicts the PMD rule UnnecessaryModifier for the resource of a try statement. PMD checks all other variables.
+  - inspection: LocalCanBeFinal
+    enabled: false
+
+  # It wants parentheses around every comparison. The Error Prone check OperatorPrecedence requires them where they help.
+  - inspection: UnclearBinaryExpression
+    enabled: false
+
+  # They ask for slower reading to save time that the JVM already saves.
+  - inspection: ObjectAllocationInLoop
+    enabled: false
+  - inspection: MultiplyOrDivideByPowerOfTwo
+    enabled: false
+
+  # On, but the parentheses that the Error Prone check OperatorPrecedence requires are allowed.
+  - inspection: UnnecessaryParentheses
+    options:
+      ignoreClarifyingParentheses: true
+
+  # On, but not for int to long. RedundantCast forbids the explicit cast.
+  - inspection: ImplicitNumericConversion
+    options:
+      ignoreWideningConversions: true
