@@ -13,13 +13,13 @@ public record Todo(TodoId id, Title title, boolean completed) {
     /// @param title the description
     /// @return the open to-do
     public static Todo open(final TodoId id, final Title title) {
-        return new Todo(id, title, /* completed= */ false);
+        return new Todo(id, title, false);
     }
 
     /// Marks the to-do as done. Completing it again changes nothing.
     ///
     /// @return the completed to-do
     public Todo complete() {
-        return new Todo(id, title, /* completed= */ true);
+        return new Todo(id, title, true);
     }
 }

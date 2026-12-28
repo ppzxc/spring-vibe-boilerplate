@@ -32,7 +32,7 @@ class TodoControllerTest {
                     },
                     query -> {
                         requireKnown(query.id());
-                        return new TodoView(KNOWN, "Write tests", /* completed= */ true);
+                        return new TodoView(KNOWN, "Write tests", true);
                     }))
             .setControllerAdvice(new TodoExceptionHandler())
             .build());

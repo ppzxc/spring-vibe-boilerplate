@@ -16,7 +16,6 @@ import com.tngtech.archunit.library.GeneralCodingRules;
 @AnalyzeClasses(packages = Layers.ROOT, importOptions = DoNotIncludeTests.class)
 final class DependencyRulesTest {
 
-    // JavaAccess also covers method references such as Instant::now.
     private static final DescribedPredicate<JavaAccess<?>> READS_THE_CLOCK =
             DescribedPredicate.describe("read the system clock", access -> {
                 final String owner = access.getTargetOwner().getName();

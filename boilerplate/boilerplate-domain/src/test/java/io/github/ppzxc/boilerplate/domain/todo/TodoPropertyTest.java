@@ -14,12 +14,12 @@ class TodoPropertyTest {
 
     @Property
     void newTodoIsOpen(@ForAll("ids") final TodoId id, @ForAll("titles") final Title title) {
-        assertThat(Todo.open(id, title)).isEqualTo(new Todo(id, title, /* completed= */ false));
+        assertThat(Todo.open(id, title)).isEqualTo(new Todo(id, title, false));
     }
 
     @Property
     void completionKeepsIdentityAndTitle(@ForAll("ids") final TodoId id, @ForAll("titles") final Title title) {
-        assertThat(Todo.open(id, title).complete()).isEqualTo(new Todo(id, title, /* completed= */ true));
+        assertThat(Todo.open(id, title).complete()).isEqualTo(new Todo(id, title, true));
     }
 
     @Property

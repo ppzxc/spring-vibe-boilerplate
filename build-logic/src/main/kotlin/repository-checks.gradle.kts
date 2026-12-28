@@ -20,14 +20,14 @@ tasks.cpdCheck {
 	source = javaSources
 }
 
-val checkSuppressions = tasks.register<CheckSuppressionsTask>("checkSuppressions") {
+val checkComments = tasks.register<CheckCommentsTask>("checkComments") {
 	group = "verification"
-	description = "Allows only @SuppressWarnings, for which Error Prone requires a comment with the reason."
-	sources.from(javaSources)
+	description = "Forbids comments and @SuppressWarnings in the code and the build files of the modules."
+	sources.from(javaSources, fileTree("boilerplate") { include("*/build.gradle.kts") })
 }
 
 tasks.check {
-	dependsOn(tasks.cpdCheck, checkSuppressions, gradle.includedBuild("build-logic").task(":test"))
+	dependsOn(tasks.cpdCheck, checkComments, gradle.includedBuild("build-logic").task(":test"))
 }
 
 // Qodana imports the Gradle build inside a container. A copy keeps it away from the lock files of this build.

@@ -31,13 +31,13 @@ The `todo` sample shows one feature through every layer. Copy its shape. Registe
 - Put a rule in the domain when it holds for every caller. Put coordination in the service.
 - An adapter translates. It does not decide.
 - Return results through ports. Throw only when the caller broke a precondition or the thing does not exist.
-- A comment gives a reason that the code cannot show.
+- Write no comments. When code needs an explanation, choose a better name, extract a method or add a test.
 
 ## Changing the rules
 
 - Fix the code first. Switch a rule off only when it contradicts another rule or cannot apply.
 - Write the reason next to the exclusion: `config/errorprone/disabled-checks.properties`, `config/pmd/`, `config/spotbugs/exclude.xml` or `config/qodana/profile.yaml`.
-- To silence a finding in code, use only `@SuppressWarnings` on the smallest scope, with a comment that gives the reason.
+- Code cannot silence a finding: `@SuppressWarnings` is forbidden.
 - When no test can detect a mutant because the mutated code behaves the same, restructure the code. If that fails, put `@DoNotMutate(reason = "...")` on that one method and say in the reason why the behaviour is the same.
 - Never lower a coverage or mutation threshold, disable a test or skip a hook to get a change through.
 - When the same mistake happens twice, add a rule to the build instead of a sentence to this file.

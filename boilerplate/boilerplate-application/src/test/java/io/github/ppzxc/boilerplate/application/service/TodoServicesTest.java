@@ -31,7 +31,7 @@ class TodoServicesTest {
     void registeredTodoIsOpen() {
         final UUID id = register.register(new RegisterTodoCommand(TITLE)).id();
 
-        assertThat(get.get(new GetTodoQuery(id))).isEqualTo(new TodoView(id, TITLE, /* completed= */ false));
+        assertThat(get.get(new GetTodoQuery(id))).isEqualTo(new TodoView(id, TITLE, false));
     }
 
     @Test
@@ -48,7 +48,7 @@ class TodoServicesTest {
 
         final UUID completed = complete.complete(new CompleteTodoCommand(id)).id();
 
-        assertThat(get.get(new GetTodoQuery(completed))).isEqualTo(new TodoView(id, TITLE, /* completed= */ true));
+        assertThat(get.get(new GetTodoQuery(completed))).isEqualTo(new TodoView(id, TITLE, true));
     }
 
     @Test

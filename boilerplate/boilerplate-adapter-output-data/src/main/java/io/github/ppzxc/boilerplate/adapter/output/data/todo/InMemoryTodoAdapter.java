@@ -9,7 +9,6 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
 /// Keeps to-dos in memory.
-// shortcut: data is lost on restart, replace this adapter when the project chooses a database.
 public final class InMemoryTodoAdapter implements SaveTodoPort, LoadTodoPort {
 
     private final Map<TodoId, Todo> todos = new ConcurrentHashMap<>();
