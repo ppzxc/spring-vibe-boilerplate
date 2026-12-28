@@ -2,6 +2,12 @@
 java = "25"
 spring-boot = "4.2.1"
 archunit = "1.5.1"
+errorprone = "2.54.0"
+errorprone-plugin = "5.2.0"
+jspecify = "1.0.1"
+nullaway = "0.14.4"
+palantir-java-format = "2.103.0"
+spotless-plugin = "8.12.0"
 
 # Entries without a version are managed by the Spring Boot BOM.
 [libraries]
@@ -15,3 +21,8 @@ junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
 assertj-core = { module = "org.assertj:assertj-core" }
 archunit-junit5 = { module = "com.tngtech.archunit:archunit-junit5", version.ref = "archunit" }
+errorprone-core = { module = "com.google.errorprone:error_prone_core", version.ref = "errorprone" }
+errorprone-gradle-plugin = { module = "net.ltgt.gradle:gradle-errorprone-plugin", version.ref = "errorprone-plugin" }
+jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
+nullaway = { module = "com.uber.nullaway:nullaway", version.ref = "nullaway" }
+spotless-gradle-plugin = { module = "com.diffplug.spotless:spotless-plugin-gradle", version.ref = "spotless-plugin" }

@@ -12,55 +12,77 @@ import com.tngtech.archunit.lang.ArchRule;
 
 // allowEmptyShould: rules that target code not written yet must not fail the build.
 @AnalyzeClasses(packages = "io.github.ppzxc.boilerplate", importOptions = DoNotIncludeTests.class)
-class ArchitectureTest {
+final class ArchitectureTest {
 
-	private static final String DOMAIN = "io.github.ppzxc.boilerplate..domain..";
-	private static final String APPLICATION = "io.github.ppzxc.boilerplate..application..";
-	private static final String AUTOCONFIGURE = "io.github.ppzxc.boilerplate..application.autoconfigure..";
+    private static final String DOMAIN = "io.github.ppzxc.boilerplate..domain..";
+    private static final String APPLICATION = "io.github.ppzxc.boilerplate..application..";
+    private static final String AUTOCONFIGURE = "io.github.ppzxc.boilerplate..application.autoconfigure..";
 
-	// JavaAccess also covers method references such as Instant::now.
-	private static final DescribedPredicate<JavaAccess<?>> READS_THE_CLOCK =
-		DescribedPredicate.describe("read the system clock", access -> {
-			String owner = access.getTargetOwner().getName();
-			String name = access.getName();
-			return owner.startsWith("java.time.") && name.matches("now|system.*|tick.*")
-				|| owner.equals("java.lang.System") && name.matches("currentTimeMillis|nanoTime")
-				|| owner.equals("java.util.Date") && access.getTarget().getFullName().equals("java.util.Date.<init>()")
-				|| owner.equals("java.util.Calendar") && name.equals("getInstance");
-		});
+    // JavaAccess also covers method references such as Instant::now.
+    private static final DescribedPredicate<JavaAccess<?>> READS_THE_CLOCK =
+            DescribedPredicate.describe("read the system clock", access -> {
+                String owner = access.getTargetOwner().getName();
+                String name = access.getName();
+                return (owner.startsWith("java.time.") && name.matches("now|system.*|tick.*"))
+                        || (owner.equals("java.lang.System") && name.matches("currentTimeMillis|nanoTime"))
+                        || (owner.equals("java.util.Date")
+                                && access.getTarget().getFullName().equals("java.util.Date.<init>()"))
+                        || (owner.equals("java.util.Calendar") && name.equals("getInstance"));
+            });
 
-	@ArchTest
-	static final ArchRule domainDependsOnlyOnJdk = classes()
-		.that().resideInAPackage(DOMAIN)
-		.should().onlyDependOnClassesThat().resideInAnyPackage("java..", DOMAIN)
-		.allowEmptyShould(true);
+    private ArchitectureTest() {}
 
-	@ArchTest
-	static final ArchRule applicationDependsOnlyOnDomain = classes()
-		.that().resideInAPackage(APPLICATION).and().resideOutsideOfPackage(AUTOCONFIGURE)
-		.should().onlyDependOnClassesThat().resideInAnyPackage("java..", DOMAIN, APPLICATION)
-		.allowEmptyShould(true);
+    @ArchTest
+    static final ArchRule domainDependsOnlyOnJdk = classes()
+            .that()
+            .resideInAPackage(DOMAIN)
+            .should()
+            .onlyDependOnClassesThat()
+            .resideInAnyPackage("java..", "org.jspecify..", DOMAIN)
+            .allowEmptyShould(true);
 
-	@ArchTest
-	static final ArchRule inputAdapterSeesOnlyApplication = noClasses()
-		.that().resideInAPackage("..adapter.input..")
-		.should().dependOnClassesThat().resideInAnyPackage(DOMAIN, "..adapter.output..");
+    @ArchTest
+    static final ArchRule applicationDependsOnlyOnDomain = classes()
+            .that()
+            .resideInAPackage(APPLICATION)
+            .and()
+            .resideOutsideOfPackage(AUTOCONFIGURE)
+            .should()
+            .onlyDependOnClassesThat()
+            .resideInAnyPackage("java..", "org.jspecify..", DOMAIN, APPLICATION)
+            .allowEmptyShould(true);
 
-	@ArchTest
-	static final ArchRule outputAdapterDoesNotSeeInputAdapter = noClasses()
-		.that().resideInAPackage("..adapter.output..")
-		.should().dependOnClassesThat().resideInAPackage("..adapter.input..");
+    @ArchTest
+    static final ArchRule inputAdapterSeesOnlyApplication = noClasses()
+            .that()
+            .resideInAPackage("..adapter.input..")
+            .should()
+            .dependOnClassesThat()
+            .resideInAnyPackage(DOMAIN, "..adapter.output..");
 
-	@ArchTest
-	static final ArchRule domainDoesNotReadTheClock = noClasses()
-		.that().resideInAPackage(DOMAIN)
-		.should().accessTargetWhere(READS_THE_CLOCK)
-		.allowEmptyShould(true);
+    @ArchTest
+    static final ArchRule outputAdapterDoesNotSeeInputAdapter = noClasses()
+            .that()
+            .resideInAPackage("..adapter.output..")
+            .should()
+            .dependOnClassesThat()
+            .resideInAPackage("..adapter.input..");
 
-	@ArchTest
-	static final ArchRule useCasesAreInterfaces = classes()
-		.that().resideInAPackage(APPLICATION).and().haveSimpleNameEndingWith("UseCase")
-		.should().beInterfaces()
-		.allowEmptyShould(true);
+    @ArchTest
+    static final ArchRule domainDoesNotReadTheClock = noClasses()
+            .that()
+            .resideInAPackage(DOMAIN)
+            .should()
+            .accessTargetWhere(READS_THE_CLOCK)
+            .allowEmptyShould(true);
 
+    @ArchTest
+    static final ArchRule useCasesAreInterfaces = classes()
+            .that()
+            .resideInAPackage(APPLICATION)
+            .and()
+            .haveSimpleNameEndingWith("UseCase")
+            .should()
+            .beInterfaces()
+            .allowEmptyShould(true);
 }

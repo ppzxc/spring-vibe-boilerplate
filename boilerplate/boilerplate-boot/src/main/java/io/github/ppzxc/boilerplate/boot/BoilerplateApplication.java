@@ -3,11 +3,16 @@ package io.github.ppzxc.boilerplate.boot;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-@SpringBootApplication
-public class BoilerplateApplication {
+/// Starts the application. The modules register their beans through auto-configuration.
+@SpringBootApplication(proxyBeanMethods = false)
+public final class BoilerplateApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(BoilerplateApplication.class, args);
-	}
+    private BoilerplateApplication() {}
 
+    /// Runs the application.
+    ///
+    /// @param args the command line arguments
+    public static void main(final String[] args) {
+        SpringApplication.run(BoilerplateApplication.class, args);
+    }
 }

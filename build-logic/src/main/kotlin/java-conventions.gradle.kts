@@ -2,6 +2,8 @@ import org.springframework.boot.gradle.plugin.SpringBootPlugin
 
 plugins {
 	java
+	id("compiler-checks")
+	id("format-checks")
 }
 
 // The `libs.xxx` accessors are not available inside precompiled script plugins.
@@ -18,11 +20,6 @@ dependencies {
 	testImplementation(catalog.findLibrary("junit-jupiter").get())
 	testImplementation(catalog.findLibrary("assertj-core").get())
 	testRuntimeOnly(catalog.findLibrary("junit-platform-launcher").get())
-}
-
-// Spring resolves unnamed @PathVariable and @RequestParam from parameter names.
-tasks.withType<JavaCompile>().configureEach {
-	options.compilerArgs.add("-parameters")
 }
 
 tasks.withType<Test>().configureEach {
