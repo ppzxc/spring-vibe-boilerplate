@@ -151,3 +151,7 @@ inspections:
   # Cannot apply. It waits without a time limit for an external javadoc process, which can block the scan forever. The compiler option -Xdoclint runs the same check.
   - inspection: JavadocHtmlLint
     enabled: false
+
+  # Cannot apply. Git does not track empty directories, so it reports only the caches that Gradle creates during the scan.
+  - inspection: EmptyDirectory
+    enabled: false
