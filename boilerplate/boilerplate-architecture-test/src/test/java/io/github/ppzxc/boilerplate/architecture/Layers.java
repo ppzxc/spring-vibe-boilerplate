@@ -10,6 +10,7 @@ final class Layers {
     static final String SERVICE = ROOT + "..application.service..";
     static final String AUTOCONFIGURE = ROOT + "..application.autoconfigure..";
     static final String INPUT_ADAPTER = ROOT + "..adapter.input..";
+    static final String HTTP_ADAPTER = ROOT + "..adapter.input.http..";
     static final String OUTPUT_ADAPTER = ROOT + "..adapter.output..";
 
     private Layers() {}
