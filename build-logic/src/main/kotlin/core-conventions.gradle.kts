@@ -1,0 +1,22 @@
+// Conventions for the pure Java core: the domain and application modules.
+plugins {
+	id("java-conventions")
+	id("info.solidsoft.pitest")
+}
+
+val catalog = versionCatalogs.named("libs")
+
+pitest {
+	pitestVersion = catalog.findVersion("pitest").get().requiredVersion
+	junit5PluginVersion = catalog.findVersion("pitest-junit5-plugin").get().requiredVersion
+	targetClasses = setOf("$group.boilerplate.*")
+	// The last four make up for the null-return mutants that PIT skips in @NullMarked code.
+	mutators = setOf("STRONGER", "CONSTRUCTOR_CALLS", "NON_VOID_METHOD_CALLS", "INLINE_CONSTS", "EXPERIMENTAL_MEMBER_VARIABLE")
+	mutationThreshold = 100
+	coverageThreshold = 100
+	testStrengthThreshold = 100
+	threads = 4
+	timestampedReports = false
+	outputFormats = setOf("HTML", "XML")
+	jvmArgs = jqwikSettings.map { (name, value) -> "-D$name=$value" }
+}

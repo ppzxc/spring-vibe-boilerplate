@@ -2,6 +2,7 @@ import org.springframework.boot.gradle.plugin.SpringBootPlugin
 
 plugins {
 	java
+	jacoco
 	id("compiler-checks")
 	id("format-checks")
 }
@@ -19,9 +20,15 @@ dependencies {
 	testImplementation(platform(SpringBootPlugin.BOM_COORDINATES))
 	testImplementation(catalog.findLibrary("junit-jupiter").get())
 	testImplementation(catalog.findLibrary("assertj-core").get())
+	testImplementation(catalog.findLibrary("jqwik").get())
 	testRuntimeOnly(catalog.findLibrary("junit-platform-launcher").get())
 }
 
 tasks.withType<Test>().configureEach {
 	useJUnitPlatform()
+	jqwikSettings.forEach(::systemProperty)
+}
+
+jacoco {
+	toolVersion = catalog.findVersion("jacoco").get().requiredVersion
 }

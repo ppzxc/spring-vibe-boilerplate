@@ -1,5 +1,5 @@
 plugins {
-	id("java-conventions")
+	id("core-conventions")
 }
 
 dependencies {

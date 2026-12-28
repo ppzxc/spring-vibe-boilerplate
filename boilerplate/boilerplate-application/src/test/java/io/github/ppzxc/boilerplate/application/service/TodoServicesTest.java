@@ -34,6 +34,14 @@ class TodoServicesTest {
     }
 
     @Test
+    void everyTodoGetsItsOwnIdentity() {
+        final UUID first = register.register(new RegisterTodoCommand("First")).id();
+        final UUID second = register.register(new RegisterTodoCommand("Second")).id();
+
+        assertThat(first).isNotEqualTo(second);
+    }
+
+    @Test
     void completedTodoIsStored() {
         final UUID id =
                 register.register(new RegisterTodoCommand("Write tests")).id();

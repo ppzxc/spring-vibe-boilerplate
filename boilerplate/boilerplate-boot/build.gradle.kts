@@ -1,5 +1,6 @@
 plugins {
 	id("boot-conventions")
+	id("coverage-conventions")
 }
 
 dependencies {
