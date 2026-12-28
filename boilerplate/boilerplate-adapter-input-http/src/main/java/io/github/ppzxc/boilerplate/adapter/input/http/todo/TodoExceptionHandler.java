@@ -17,12 +17,12 @@ public final class TodoExceptionHandler {
     }
 
     @ExceptionHandler
-    ProblemDetail handle(final TodoNotFoundException exception) {
+    /* package */ ProblemDetail handle(final TodoNotFoundException exception) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, exception.getMessage());
     }
 
     @ExceptionHandler
-    ProblemDetail handle(final InvalidTodoException exception) {
+    /* package */ ProblemDetail handle(final InvalidTodoException exception) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, exception.getMessage());
     }
 }

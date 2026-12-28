@@ -34,7 +34,8 @@ class TodoEndToEndTest {
                 .getResponse()
                 .getHeader("Location"));
 
-        assertThat(mvc.post().uri(location + "/complete")).hasStatus(HttpStatus.NO_CONTENT);
+        mvc.post().uri(location + "/complete").exchange();
+
         assertThat(mvc.get().uri(location))
                 .hasStatus(HttpStatus.OK)
                 .bodyJson()

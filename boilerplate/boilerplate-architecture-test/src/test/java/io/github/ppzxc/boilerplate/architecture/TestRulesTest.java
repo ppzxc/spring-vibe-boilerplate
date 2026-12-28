@@ -3,7 +3,6 @@ package io.github.ppzxc.boilerplate.architecture;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.methods;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noMethods;
-import static java.util.stream.Collectors.toCollection;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.tngtech.archunit.base.DescribedPredicate;
@@ -17,6 +16,7 @@ import com.tngtech.archunit.lang.ArchCondition;
 import com.tngtech.archunit.lang.ArchRule;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /// Checks the tests of every module.
@@ -32,14 +32,14 @@ final class TestRulesTest {
                     .noneMatch(annotation -> annotation.getRawType().getName().startsWith(JUPITER)));
 
     @ArchTest
-    static final ArchRule propertiesAreNotMixedWithJupiter = methods()
+    static final ArchRule PROPERTIES_ARE_NOT_MIXED_WITH_JUPITER = methods()
             .that()
             .areAnnotatedWith(PROPERTY)
             .should(ArchCondition.from(HAS_NO_JUPITER_ANNOTATION))
             .because("jqwik silently skips such a property");
 
     @ArchTest
-    static final ArchRule propertiesReceiveTheirData = noClasses()
+    static final ArchRule PROPERTIES_RECEIVE_THEIR_DATA = noClasses()
             .should()
             .callMethodWhere(DescribedPredicate.describe(
                     "samples an Arbitrary",
@@ -48,14 +48,14 @@ final class TestRulesTest {
             .because("only @ForAll parameters report the failing input");
 
     @ArchTest
-    static final ArchRule noDisabledTestClasses = noClasses()
+    static final ArchRule NO_DISABLED_TEST_CLASSES = noClasses()
             .should()
             .beAnnotatedWith("org.junit.jupiter.api.Disabled")
             .orShould()
             .beAnnotatedWith("net.jqwik.api.Disabled");
 
     @ArchTest
-    static final ArchRule noDisabledTests = noMethods()
+    static final ArchRule NO_DISABLED_TESTS = noMethods()
             .should()
             .beAnnotatedWith("org.junit.jupiter.api.Disabled")
             .orShould()
@@ -70,14 +70,14 @@ final class TestRulesTest {
                 .filter(method -> method.isAnnotatedWith(PROPERTY))
                 .flatMap(TestRulesTest::usedTypes)
                 .map(JavaClass::getName)
-                .collect(toCollection(TreeSet::new));
+                .collect(Collectors.toCollection(TreeSet::new));
         final Set<String> domainTypes = classes.stream()
                 .filter(JavaClass.Predicates.resideInAPackage(Layers.DOMAIN))
                 .filter(type -> !type.isInterface())
                 .filter(type -> !type.isAssignableTo(Throwable.class))
                 .filter(TestRulesTest::isProductionCode)
                 .map(JavaClass::getName)
-                .collect(toCollection(TreeSet::new));
+                .collect(Collectors.toCollection(TreeSet::new));
 
         assertThat(covered)
                 .as("domain types used by a @Property test")

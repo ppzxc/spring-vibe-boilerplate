@@ -13,29 +13,24 @@ import com.tngtech.archunit.junit.AnalyzeClasses;
 import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchCondition;
 import com.tngtech.archunit.lang.ArchRule;
-import java.io.IOException;
-import java.net.URL;
-import java.nio.charset.StandardCharsets;
-import java.util.Collections;
-import java.util.HashSet;
 import java.util.Set;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.boot.context.annotation.ImportCandidates;
 
 /// Checks that every bean is registered. Spring ignores a forgotten bean without an error.
 @AnalyzeClasses(packages = Layers.ROOT, importOptions = DoNotIncludeTests.class)
 final class RegistrationRulesTest {
 
-    private static final String AUTO_CONFIGURATION = "org.springframework.boot.autoconfigure.AutoConfiguration";
-    private static final String IMPORTS = "META-INF/spring/" + AUTO_CONFIGURATION + ".imports";
     private static final String CONTROLLER = "org.springframework.stereotype.Controller";
     private static final String CONTROLLER_ADVICE = "org.springframework.web.bind.annotation.ControllerAdvice";
 
     private static final DescribedPredicate<JavaClass> IS_IMPORTED = DescribedPredicate.describe(
             "be registered by an @AutoConfiguration class",
             type -> type.getDirectDependenciesToSelf().stream()
-                    .anyMatch(dependency -> dependency.getOriginClass().isAnnotatedWith(AUTO_CONFIGURATION)));
+                    .anyMatch(dependency -> dependency.getOriginClass().isAnnotatedWith(AutoConfiguration.class)));
 
     @ArchTest
-    static final ArchRule adaptersAreRegistered = classes()
+    static final ArchRule ADAPTERS_ARE_REGISTERED = classes()
             .that()
             .areMetaAnnotatedWith(CONTROLLER)
             .or()
@@ -49,7 +44,7 @@ final class RegistrationRulesTest {
             .should(ArchCondition.from(IS_IMPORTED));
 
     @ArchTest
-    static final ArchRule nothingReliesOnComponentScan = noClasses()
+    static final ArchRule NOTHING_RELIES_ON_COMPONENT_SCAN = noClasses()
             .should()
             .beAnnotatedWith("org.springframework.stereotype.Component")
             .orShould()
@@ -63,24 +58,21 @@ final class RegistrationRulesTest {
     private RegistrationRulesTest() {}
 
     @ArchTest
-    static void importsFilesListEveryAutoConfiguration(final JavaClasses classes) throws IOException {
+    static void importsFilesListEveryAutoConfiguration(final JavaClasses classes) {
         final Set<String> declared = classes.stream()
-                .filter(type -> type.isAnnotatedWith(AUTO_CONFIGURATION))
+                .filter(type -> type.isAnnotatedWith(AutoConfiguration.class))
                 .map(JavaClass::getName)
                 .collect(toSet());
 
         assertThat(registered()).isNotEmpty().isEqualTo(declared);
     }
 
-    private static Set<String> registered() throws IOException {
-        final Set<String> names = new HashSet<>();
-        for (final URL file :
-                Collections.list(Thread.currentThread().getContextClassLoader().getResources(IMPORTS))) {
-            new String(file.openStream().readAllBytes(), StandardCharsets.UTF_8)
-                    .lines()
-                    .filter(line -> line.startsWith(Layers.ROOT))
-                    .forEach(names::add);
-        }
-        return names;
+    private static Set<String> registered() {
+        return ImportCandidates.load(
+                        AutoConfiguration.class, Thread.currentThread().getContextClassLoader())
+                .getCandidates()
+                .stream()
+                .filter(name -> name.startsWith(Layers.ROOT))
+                .collect(toSet());
     }
 }

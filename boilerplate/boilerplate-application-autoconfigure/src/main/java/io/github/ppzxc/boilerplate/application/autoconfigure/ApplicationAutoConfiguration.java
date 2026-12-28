@@ -13,7 +13,7 @@ import org.springframework.context.annotation.Bean;
 
 /// Registers the use cases of the application module.
 @AutoConfiguration
-public class ApplicationAutoConfiguration {
+public final class ApplicationAutoConfiguration {
 
     /// Creates the configuration.
     public ApplicationAutoConfiguration() {
@@ -21,17 +21,17 @@ public class ApplicationAutoConfiguration {
     }
 
     @Bean
-    RegisterTodoUseCase registerTodoUseCase(final SaveTodoPort saveTodo) {
+    /* package */ RegisterTodoUseCase registerTodoUseCase(final SaveTodoPort saveTodo) {
         return new RegisterTodoService(saveTodo);
     }
 
     @Bean
-    CompleteTodoUseCase completeTodoUseCase(final LoadTodoPort loadTodo, final SaveTodoPort saveTodo) {
+    /* package */ CompleteTodoUseCase completeTodoUseCase(final LoadTodoPort loadTodo, final SaveTodoPort saveTodo) {
         return new CompleteTodoService(loadTodo, saveTodo);
     }
 
     @Bean
-    GetTodoUseCase getTodoUseCase(final LoadTodoPort loadTodo) {
+    /* package */ GetTodoUseCase getTodoUseCase(final LoadTodoPort loadTodo) {
         return new GetTodoService(loadTodo);
     }
 }

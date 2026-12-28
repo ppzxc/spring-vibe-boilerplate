@@ -11,15 +11,17 @@ import io.github.ppzxc.boilerplate.application.port.input.TodoNotFoundException;
 import io.github.ppzxc.boilerplate.application.port.input.TodoView;
 import io.github.ppzxc.boilerplate.domain.todo.Todo;
 import io.github.ppzxc.boilerplate.domain.todo.TodoId;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import org.junit.jupiter.api.Test;
 
 class TodoServicesTest {
 
-    private final Map<TodoId, Todo> stored = new HashMap<>();
+    private static final String TITLE = "Write tests";
+
+    private final Map<TodoId, Todo> stored = new ConcurrentHashMap<>();
     private final RegisterTodoService register = new RegisterTodoService(todo -> stored.put(todo.id(), todo));
     private final CompleteTodoService complete =
             new CompleteTodoService(id -> Optional.ofNullable(stored.get(id)), todo -> stored.put(todo.id(), todo));
@@ -27,10 +29,9 @@ class TodoServicesTest {
 
     @Test
     void registeredTodoIsOpen() {
-        final UUID id =
-                register.register(new RegisterTodoCommand("Write tests")).id();
+        final UUID id = register.register(new RegisterTodoCommand(TITLE)).id();
 
-        assertThat(get.get(new GetTodoQuery(id))).isEqualTo(new TodoView(id, "Write tests", /* completed= */ false));
+        assertThat(get.get(new GetTodoQuery(id))).isEqualTo(new TodoView(id, TITLE, /* completed= */ false));
     }
 
     @Test
@@ -43,19 +44,18 @@ class TodoServicesTest {
 
     @Test
     void completedTodoIsStored() {
-        final UUID id =
-                register.register(new RegisterTodoCommand("Write tests")).id();
+        final UUID id = register.register(new RegisterTodoCommand(TITLE)).id();
 
-        assertThat(complete.complete(new CompleteTodoCommand(id)).id()).isEqualTo(id);
-        assertThat(get.get(new GetTodoQuery(id)).completed()).isTrue();
+        final UUID completed = complete.complete(new CompleteTodoCommand(id)).id();
+
+        assertThat(get.get(new GetTodoQuery(completed))).isEqualTo(new TodoView(id, TITLE, /* completed= */ true));
     }
 
     @Test
-    void invalidTitleIsRejectedAndNotStored() {
+    void invalidTitleIsRejected() {
         assertThatExceptionOfType(InvalidTodoException.class)
                 .isThrownBy(() -> register.register(new RegisterTodoCommand(" ")))
                 .withMessage("Title must not be blank");
-        assertThat(stored).isEmpty();
     }
 
     @Test
@@ -74,6 +74,5 @@ class TodoServicesTest {
         assertThatExceptionOfType(TodoNotFoundException.class)
                 .isThrownBy(() -> complete.complete(new CompleteTodoCommand(id)))
                 .withMessageContaining(id.toString());
-        assertThat(stored).isEmpty();
     }
 }

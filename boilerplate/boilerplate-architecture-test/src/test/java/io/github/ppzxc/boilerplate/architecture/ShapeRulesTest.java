@@ -49,7 +49,7 @@ final class ShapeRulesTest {
                             && type.getModifiers().contains(JavaModifier.FINAL)));
 
     @ArchTest
-    static final ArchRule useCasesMapOneMessageToOneResult = classes()
+    static final ArchRule USE_CASES_MAP_ONE_MESSAGE_TO_ONE_RESULT = classes()
             .that()
             .resideInAPackage(Layers.INPUT_PORT)
             .and()
@@ -61,7 +61,7 @@ final class ShapeRulesTest {
             .andShould(ArchCondition.from(HAS_ONE_MESSAGE_METHOD));
 
     @ArchTest
-    static final ArchRule outputPortsAreInterfacesWithOneMethod = classes()
+    static final ArchRule OUTPUT_PORTS_ARE_INTERFACES_WITH_ONE_METHOD = classes()
             .that()
             .resideInAPackage(Layers.OUTPUT_PORT)
             .and()
@@ -74,7 +74,7 @@ final class ShapeRulesTest {
                     "have one method", port -> port.getMethods().size() == 1)));
 
     @ArchTest
-    static final ArchRule servicesImplementOneUseCase = classes()
+    static final ArchRule SERVICES_IMPLEMENT_ONE_USE_CASE = classes()
             .that()
             .resideInAPackage(Layers.SERVICE)
             .and()
@@ -86,7 +86,7 @@ final class ShapeRulesTest {
             .andShould(ArchCondition.from(IMPLEMENTS_THE_USE_CASE_OF_THE_SAME_NAME));
 
     @ArchTest
-    static final ArchRule outputAdaptersImplementAPort = classes()
+    static final ArchRule OUTPUT_ADAPTERS_IMPLEMENT_A_PORT = classes()
             .that()
             .resideInAPackage(Layers.OUTPUT_ADAPTER)
             .and()
@@ -95,11 +95,11 @@ final class ShapeRulesTest {
             .implement(simpleNameEndingWith("Port"));
 
     @ArchTest
-    static final ArchRule domainTypesAreBuildingBlocks =
+    static final ArchRule DOMAIN_TYPES_ARE_BUILDING_BLOCKS =
             classes().that().resideInAPackage(Layers.DOMAIN).should(ArchCondition.from(IS_A_DOMAIN_BUILDING_BLOCK));
 
     @ArchTest
-    static final ArchRule domainFieldsAreFinal = fields().that()
+    static final ArchRule DOMAIN_FIELDS_ARE_FINAL = fields().that()
             .areDeclaredInClassesThat()
             .resideInAPackage(Layers.DOMAIN)
             .should(ArchCondition.from(modifier(JavaModifier.FINAL)));

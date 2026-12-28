@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="Test code" xmlns="http://pmd.sourceforge.net/ruleset/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+  <description>Every PMD Java rule fails the build. A rule is excluded only when it contradicts another enabled rule or cannot apply, and the comment above it gives the reason.</description>
+
+  <rule ref="category/java/bestpractices.xml">
+    <!-- Contradicts the Error Prone check YodaCondition. NullAway already rejects a null receiver. -->
+    <exclude name="LiteralsFirstInComparisons"/>
+    <exclude name="LooseCoupling"/>
+  </rule>
+  <!-- JavaClasses is the only type that ArchUnit passes to a rule. -->
+  <rule ref="category/java/bestpractices.xml/LooseCoupling">
+    <properties>
+      <property name="allowedTypes" value="com.tngtech.archunit.core.domain.JavaClasses"/>
+    </properties>
+  </rule>
+
+  <rule ref="category/java/codestyle.xml">
+    <!-- Contradicts PrematureDeclaration and VariableDeclarationUsageDistance. -->
+    <exclude name="LocalVariableDeclarationShouldBeAtStartOfBlock"/>
+    <!-- The test engine creates test classes through the default constructor. -->
+    <exclude name="AtLeastOneConstructor"/>
+    <!-- Test classes and methods are package-private by convention. -->
+    <exclude name="CommentDefaultAccessModifier"/>
+    <exclude name="ShortVariable"/>
+    <exclude name="LongVariable"/>
+  </rule>
+  <!-- "id" is a domain word. -->
+  <rule ref="category/java/codestyle.xml/ShortVariable">
+    <properties>
+      <property name="minimum" value="2"/>
+    </properties>
+  </rule>
+  <!-- The name of an ArchUnit rule states the rule. -->
+  <rule ref="category/java/codestyle.xml/LongVariable">
+    <properties>
+      <property name="minimum" value="60"/>
+    </properties>
+  </rule>
+
+  <rule ref="category/java/design.xml">
+    <!-- Assertions, MockMvc and ArchUnit are fluent interfaces. -->
+    <exclude name="LawOfDemeter"/>
+  </rule>
+
+  <rule ref="category/java/documentation.xml">
+    <!-- The name of a test states the behaviour. -->
+    <exclude name="CommentRequired"/>
+    <exclude name="CommentContent"/>
+    <exclude name="CommentSize"/>
+  </rule>
+  <!-- Unfinished work belongs in an issue. -->
+  <rule ref="category/java/documentation.xml/CommentContent">
+    <properties>
+      <property name="forbiddenRegex" value="TODO|FIXME|XXX|HACK"/>
+    </properties>
+  </rule>
+  <!-- The formatter wraps at 120 columns, and Javadoc must list every parameter. -->
+  <rule ref="category/java/documentation.xml/CommentSize">
+    <properties>
+      <property name="maxLines" value="20"/>
+      <property name="maxLineLength" value="120"/>
+    </properties>
+  </rule>
+
+  <rule ref="category/java/errorprone.xml">
+    <exclude name="TestClassWithoutTestCases"/>
+  </rule>
+  <!-- PMD does not recognise jqwik properties and ArchUnit rules. -->
+  <rule ref="category/java/errorprone.xml/TestClassWithoutTestCases">
+    <properties>
+      <property name="testClassPattern" value="^(?!.*(PropertyTest|RulesTest)$).*Tests?$"/>
+    </properties>
+  </rule>
+
+  <rule ref="category/java/multithreading.xml"/>
+
+  <rule ref="category/java/performance.xml"/>
+
+  <rule ref="category/java/security.xml"/>
+</ruleset>

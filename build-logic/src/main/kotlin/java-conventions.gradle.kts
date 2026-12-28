@@ -6,6 +6,7 @@ plugins {
 	id("compiler-checks")
 	id("format-checks")
 	id("module-checks")
+	id("static-analysis")
 }
 
 // The `libs.xxx` accessors are not available inside precompiled script plugins.

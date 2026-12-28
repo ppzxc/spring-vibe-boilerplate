@@ -28,7 +28,7 @@ final class DependencyRulesTest {
             });
 
     @ArchTest
-    static final ArchRule domainDependsOnlyOnTheJdk = classes()
+    static final ArchRule DOMAIN_DEPENDS_ONLY_ON_THE_JDK = classes()
             .that()
             .resideInAPackage(Layers.DOMAIN)
             .should()
@@ -36,7 +36,7 @@ final class DependencyRulesTest {
             .resideInAnyPackage("java..", "org.jspecify..", Layers.DOMAIN);
 
     @ArchTest
-    static final ArchRule applicationDependsOnlyOnTheDomain = classes()
+    static final ArchRule APPLICATION_DEPENDS_ONLY_ON_THE_DOMAIN = classes()
             .that()
             .resideInAPackage(Layers.APPLICATION)
             .and()
@@ -46,7 +46,7 @@ final class DependencyRulesTest {
             .resideInAnyPackage("java..", "org.jspecify..", Layers.DOMAIN, Layers.APPLICATION);
 
     @ArchTest
-    static final ArchRule inputAdaptersUseOnlyInputPorts = noClasses()
+    static final ArchRule INPUT_ADAPTERS_USE_ONLY_INPUT_PORTS = noClasses()
             .that()
             .resideInAPackage(Layers.INPUT_ADAPTER)
             .should()
@@ -54,7 +54,7 @@ final class DependencyRulesTest {
             .resideInAnyPackage(Layers.DOMAIN, Layers.SERVICE, Layers.OUTPUT_PORT, Layers.OUTPUT_ADAPTER);
 
     @ArchTest
-    static final ArchRule outputAdaptersUseOnlyOutputPortsAndTheDomain = noClasses()
+    static final ArchRule OUTPUT_ADAPTERS_USE_ONLY_OUTPUT_PORTS_AND_THE_DOMAIN = noClasses()
             .that()
             .resideInAPackage(Layers.OUTPUT_ADAPTER)
             .should()
@@ -62,7 +62,7 @@ final class DependencyRulesTest {
             .resideInAnyPackage(Layers.SERVICE, Layers.INPUT_PORT, Layers.INPUT_ADAPTER);
 
     @ArchTest
-    static final ArchRule theCoreDoesNotReadTheClock = noClasses()
+    static final ArchRule THE_CORE_DOES_NOT_READ_THE_CLOCK = noClasses()
             .that()
             .resideInAnyPackage(Layers.DOMAIN, Layers.APPLICATION)
             .should()
@@ -70,17 +70,17 @@ final class DependencyRulesTest {
             .because("time must come from the caller or an output port");
 
     @ArchTest
-    static final ArchRule packagesHaveNoCycles =
+    static final ArchRule PACKAGES_HAVE_NO_CYCLES =
             slices().matching(Layers.ROOT + ".(**)").should().beFreeOfCycles();
 
     @ArchTest
-    static final ArchRule noFieldInjection = GeneralCodingRules.NO_CLASSES_SHOULD_USE_FIELD_INJECTION;
+    static final ArchRule NO_FIELD_INJECTION = GeneralCodingRules.NO_CLASSES_SHOULD_USE_FIELD_INJECTION;
 
     @ArchTest
-    static final ArchRule noGenericExceptions = GeneralCodingRules.NO_CLASSES_SHOULD_THROW_GENERIC_EXCEPTIONS;
+    static final ArchRule NO_GENERIC_EXCEPTIONS = GeneralCodingRules.NO_CLASSES_SHOULD_THROW_GENERIC_EXCEPTIONS;
 
     @ArchTest
-    static final ArchRule noStandardStreams = GeneralCodingRules.NO_CLASSES_SHOULD_ACCESS_STANDARD_STREAMS;
+    static final ArchRule NO_STANDARD_STREAMS = GeneralCodingRules.NO_CLASSES_SHOULD_ACCESS_STANDARD_STREAMS;
 
     private DependencyRulesTest() {}
 }

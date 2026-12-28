@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Import;
 /// Registers the output adapters that store data.
 @AutoConfiguration
 @Import(InMemoryTodoAdapter.class)
-public class DataAdapterAutoConfiguration {
+public final class DataAdapterAutoConfiguration {
 
     /// Creates the configuration.
     public DataAdapterAutoConfiguration() {

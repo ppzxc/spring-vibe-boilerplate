@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="Main code" xmlns="http://pmd.sourceforge.net/ruleset/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+  <description>Every PMD Java rule fails the build. A rule is excluded only when it contradicts another enabled rule or cannot apply, and the comment above it gives the reason.</description>
+
+  <rule ref="category/java/bestpractices.xml">
+    <!-- Contradicts the Error Prone check YodaCondition. NullAway already rejects a null receiver. -->
+    <exclude name="LiteralsFirstInComparisons"/>
+  </rule>
+
+  <rule ref="category/java/codestyle.xml">
+    <!-- Contradicts PrematureDeclaration and VariableDeclarationUsageDistance. -->
+    <exclude name="LocalVariableDeclarationShouldBeAtStartOfBlock"/>
+    <exclude name="ShortVariable"/>
+    <exclude name="LongVariable"/>
+  </rule>
+  <!-- "id" is a domain word. -->
+  <rule ref="category/java/codestyle.xml/ShortVariable">
+    <properties>
+      <property name="minimum" value="2"/>
+    </properties>
+  </rule>
+  <!-- The architecture rules require suffixes such as UseCase and Port. -->
+  <rule ref="category/java/codestyle.xml/LongVariable">
+    <properties>
+      <property name="minimum" value="30"/>
+    </properties>
+  </rule>
+
+  <rule ref="category/java/design.xml"/>
+
+  <rule ref="category/java/documentation.xml">
+    <exclude name="CommentRequired"/>
+    <exclude name="CommentContent"/>
+    <exclude name="CommentSize"/>
+  </rule>
+  <!-- The constructor parameters already describe the fields. -->
+  <rule ref="category/java/documentation.xml/CommentRequired">
+    <properties>
+      <property name="fieldCommentRequirement" value="ignored"/>
+    </properties>
+  </rule>
+  <!-- Unfinished work belongs in an issue. -->
+  <rule ref="category/java/documentation.xml/CommentContent">
+    <properties>
+      <property name="forbiddenRegex" value="TODO|FIXME|XXX|HACK"/>
+    </properties>
+  </rule>
+  <!-- The formatter wraps at 120 columns, and Javadoc must list every parameter. -->
+  <rule ref="category/java/documentation.xml/CommentSize">
+    <properties>
+      <property name="maxLines" value="20"/>
+      <property name="maxLineLength" value="120"/>
+    </properties>
+  </rule>
+
+  <rule ref="category/java/errorprone.xml"/>
+
+  <rule ref="category/java/multithreading.xml"/>
+
+  <rule ref="category/java/performance.xml"/>
+
+  <rule ref="category/java/security.xml"/>
+</ruleset>

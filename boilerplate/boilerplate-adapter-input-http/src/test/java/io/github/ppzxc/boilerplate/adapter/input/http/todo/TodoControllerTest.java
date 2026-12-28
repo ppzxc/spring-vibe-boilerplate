@@ -72,7 +72,7 @@ class TodoControllerTest {
                 .hasStatus(HttpStatus.OK)
                 .bodyJson()
                 .isStrictlyEqualTo("""
-                        {"id": "%s", "title": "Write tests", "completed": true}
+                        {"id": "%s", "title": "Write tests", "completed": true}\
                         """.formatted(KNOWN));
     }
 
