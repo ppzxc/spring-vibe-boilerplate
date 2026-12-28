@@ -12,8 +12,6 @@ inspections:
   # They mark a use of the language or of a normal design, not a defect.
   - inspection: Annotation
     enabled: false
-  - inspection: AnnotationClass
-    enabled: false
   - inspection: SuppressionAnnotation
     enabled: false
   - inspection: FinalClass

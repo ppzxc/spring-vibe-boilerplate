@@ -38,6 +38,6 @@ The `todo` sample shows one feature through every layer. Copy its shape. Registe
 - Fix the code first. Switch a rule off only when it contradicts another rule or cannot apply.
 - Write the reason next to the exclusion: `config/errorprone/disabled-checks.properties`, `config/pmd/`, `config/spotbugs/exclude.xml` or `config/qodana/profile.yaml`.
 - Code cannot silence a finding: `@SuppressWarnings` is forbidden.
-- When no test can detect a mutant because the mutated code behaves the same, restructure the code. If that fails, put `@DoNotMutate(reason = "...")` on that one method and say in the reason why the behaviour is the same.
+- When no test can detect a mutant because the mutated code behaves the same, restructure the code. No annotation excludes code from the mutation test.
 - Never lower a coverage or mutation threshold, disable a test or skip a hook to get a change through.
 - When the same mistake happens twice, add a rule to the build instead of a sentence to this file.

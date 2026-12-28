@@ -15,6 +15,8 @@ pitest {
 	mutationThreshold = 100
 	coverageThreshold = 100
 	testStrengthThreshold = 100
+	// By default PIT skips code with an annotation named DoNotMutate, CoverageIgnore or Generated.
+	features = listOf("-FANN")
 	threads = 4
 	timestampedReports = false
 	outputFormats = setOf("HTML", "XML")
