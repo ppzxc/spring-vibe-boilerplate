@@ -30,6 +30,13 @@ final class TestRulesTest {
             method -> Stream.concat(method.getAnnotations().stream(), method.getOwner().getAnnotations().stream())
                     .noneMatch(annotation -> annotation.getRawType().getName().startsWith(JUPITER)));
 
+    private static final DescribedPredicate<JavaClass> IS_HIDDEN_FROM_COVERAGE = DescribedPredicate.describe(
+            "have an annotation with Generated in its name",
+            type -> Stream.concat(Stream.of(type), type.getCodeUnits().stream())
+                    .flatMap(element -> element.getAnnotations().stream())
+                    .anyMatch(annotation ->
+                            annotation.getRawType().getSimpleName().contains("Generated")));
+
     @ArchTest
     static final ArchRule PROPERTIES_ARE_NOT_MIXED_WITH_JUPITER = methods()
             .that()
@@ -59,6 +66,10 @@ final class TestRulesTest {
             .beAnnotatedWith("org.junit.jupiter.api.Disabled")
             .orShould()
             .beAnnotatedWith("net.jqwik.api.Disabled");
+
+    @ArchTest
+    static final ArchRule NO_CODE_IS_HIDDEN_FROM_COVERAGE =
+            noClasses().should(ArchCondition.from(IS_HIDDEN_FROM_COVERAGE)).because("JaCoCo skips such code");
 
     private TestRulesTest() {}
 
