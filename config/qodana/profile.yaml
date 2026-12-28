@@ -1,5 +1,5 @@
 # Every inspection is on. An inspection is off only when it contradicts another enabled rule, cannot apply,
-# marks normal design as a problem, or repeats a check of PMD. The comment above it gives the reason.
+# asks for an old style, marks normal design as a problem, or repeats a check of PMD. The comment above it gives the reason.
 name: strict
 baseProfile: qodana.recommended
 
@@ -71,8 +71,8 @@ inspections:
   - inspection: UnnecessaryFinalOnLocalVariableOrParameter
     enabled: false
 
-  # It contradicts the PMD rule AtLeastOneConstructor.
-  - inspection: UnnecessaryConstructor
+  # Old style. A guard clause that returns early keeps the code flat.
+  - inspection: MultipleReturnPointsPerMethod
     enabled: false
 
   # It contradicts the Error Prone check YodaCondition.
@@ -152,3 +152,7 @@ inspections:
   - inspection: ClassWithTooManyDependencies
     options:
       limit: 20
+
+  # It contradicts UnnecessaryConstructor.
+  - inspection: ClassWithoutConstructor
+    enabled: false

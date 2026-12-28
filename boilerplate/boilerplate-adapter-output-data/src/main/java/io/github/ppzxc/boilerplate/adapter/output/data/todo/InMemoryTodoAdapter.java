@@ -14,11 +14,6 @@ public final class InMemoryTodoAdapter implements SaveTodoPort, LoadTodoPort {
 
     private final Map<TodoId, Todo> todos = new ConcurrentHashMap<>();
 
-    /// Creates an empty store.
-    public InMemoryTodoAdapter() {
-        // The store starts empty.
-    }
-
     @Override
     public void save(final Todo todo) {
         todos.put(todo.id(), todo);

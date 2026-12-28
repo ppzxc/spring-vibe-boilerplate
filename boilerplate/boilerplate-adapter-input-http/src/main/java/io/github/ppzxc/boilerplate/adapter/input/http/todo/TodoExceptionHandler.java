@@ -11,18 +11,13 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public final class TodoExceptionHandler {
 
-    /// Creates the handler.
-    public TodoExceptionHandler() {
-        // Spring instantiates this class.
-    }
-
     @ExceptionHandler
-    /* package */ ProblemDetail handle(final TodoNotFoundException exception) {
+    ProblemDetail handle(final TodoNotFoundException exception) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, exception.getMessage());
     }
 
     @ExceptionHandler
-    /* package */ ProblemDetail handle(final InvalidTodoException exception) {
+    ProblemDetail handle(final InvalidTodoException exception) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, exception.getMessage());
     }
 }

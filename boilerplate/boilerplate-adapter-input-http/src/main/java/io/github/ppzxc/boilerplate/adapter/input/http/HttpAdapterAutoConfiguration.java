@@ -8,10 +8,4 @@ import org.springframework.context.annotation.Import;
 /// Registers the HTTP input adapters.
 @AutoConfiguration
 @Import({TodoController.class, TodoExceptionHandler.class})
-public final class HttpAdapterAutoConfiguration {
-
-    /// Creates the configuration.
-    public HttpAdapterAutoConfiguration() {
-        // Spring instantiates this class.
-    }
-}
+public final class HttpAdapterAutoConfiguration {}
