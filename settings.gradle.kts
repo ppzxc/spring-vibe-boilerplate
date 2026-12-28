@@ -18,6 +18,7 @@ listOf(
 	"boilerplate-adapter-input-http",
 	"boilerplate-adapter-output-data",
 	"boilerplate-boot",
+	"boilerplate-architecture-test",
 ).forEach {
 	include(it)
 	project(":$it").projectDir = file("boilerplate/$it")

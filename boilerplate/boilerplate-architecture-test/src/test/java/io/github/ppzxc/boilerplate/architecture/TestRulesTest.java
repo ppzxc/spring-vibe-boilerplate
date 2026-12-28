@@ -1,0 +1,99 @@
+package io.github.ppzxc.boilerplate.architecture;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.methods;
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noMethods;
+import static java.util.stream.Collectors.toCollection;
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.tngtech.archunit.base.DescribedPredicate;
+import com.tngtech.archunit.core.domain.JavaAccess;
+import com.tngtech.archunit.core.domain.JavaClass;
+import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.domain.JavaMethod;
+import com.tngtech.archunit.junit.AnalyzeClasses;
+import com.tngtech.archunit.junit.ArchTest;
+import com.tngtech.archunit.lang.ArchCondition;
+import com.tngtech.archunit.lang.ArchRule;
+import java.util.Set;
+import java.util.TreeSet;
+import java.util.stream.Stream;
+
+/// Checks the tests of every module.
+@AnalyzeClasses(packages = Layers.ROOT)
+final class TestRulesTest {
+
+    private static final String PROPERTY = "net.jqwik.api.Property";
+    private static final String JUPITER = "org.junit.jupiter.";
+
+    private static final DescribedPredicate<JavaMethod> HAS_NO_JUPITER_ANNOTATION = DescribedPredicate.describe(
+            "not be mixed with JUnit Jupiter annotations",
+            method -> Stream.concat(method.getAnnotations().stream(), method.getOwner().getAnnotations().stream())
+                    .noneMatch(annotation -> annotation.getRawType().getName().startsWith(JUPITER)));
+
+    @ArchTest
+    static final ArchRule propertiesAreNotMixedWithJupiter = methods()
+            .that()
+            .areAnnotatedWith(PROPERTY)
+            .should(ArchCondition.from(HAS_NO_JUPITER_ANNOTATION))
+            .because("jqwik silently skips such a property");
+
+    @ArchTest
+    static final ArchRule propertiesReceiveTheirData = noClasses()
+            .should()
+            .callMethodWhere(DescribedPredicate.describe(
+                    "samples an Arbitrary",
+                    call -> call.getTargetOwner().getName().startsWith("net.jqwik.api.")
+                            && call.getName().matches("sample|sampleStream")))
+            .because("only @ForAll parameters report the failing input");
+
+    @ArchTest
+    static final ArchRule noDisabledTestClasses = noClasses()
+            .should()
+            .beAnnotatedWith("org.junit.jupiter.api.Disabled")
+            .orShould()
+            .beAnnotatedWith("net.jqwik.api.Disabled");
+
+    @ArchTest
+    static final ArchRule noDisabledTests = noMethods()
+            .should()
+            .beAnnotatedWith("org.junit.jupiter.api.Disabled")
+            .orShould()
+            .beAnnotatedWith("net.jqwik.api.Disabled");
+
+    private TestRulesTest() {}
+
+    @ArchTest
+    static void everyDomainTypeHasAProperty(final JavaClasses classes) {
+        final Set<String> covered = classes.stream()
+                .flatMap(type -> type.getMethods().stream())
+                .filter(method -> method.isAnnotatedWith(PROPERTY))
+                .flatMap(TestRulesTest::usedTypes)
+                .map(JavaClass::getName)
+                .collect(toCollection(TreeSet::new));
+        final Set<String> domainTypes = classes.stream()
+                .filter(JavaClass.Predicates.resideInAPackage(Layers.DOMAIN))
+                .filter(type -> !type.isInterface())
+                .filter(type -> !type.isAssignableTo(Throwable.class))
+                .filter(TestRulesTest::isProductionCode)
+                .map(JavaClass::getName)
+                .collect(toCollection(TreeSet::new));
+
+        assertThat(covered)
+                .as("domain types used by a @Property test")
+                .isNotEmpty()
+                .containsAll(domainTypes);
+    }
+
+    private static Stream<JavaClass> usedTypes(final JavaMethod property) {
+        return Stream.concat(
+                property.getRawParameterTypes().stream(),
+                property.getAccessesFromSelf().stream().map(JavaAccess::getTargetOwner));
+    }
+
+    private static boolean isProductionCode(final JavaClass type) {
+        return type.getSource()
+                .map(source -> !source.getUri().toString().contains("/classes/java/test/"))
+                .orElse(false);
+    }
+}

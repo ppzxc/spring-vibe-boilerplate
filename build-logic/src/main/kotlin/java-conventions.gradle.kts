@@ -5,6 +5,7 @@ plugins {
 	jacoco
 	id("compiler-checks")
 	id("format-checks")
+	id("module-checks")
 }
 
 // The `libs.xxx` accessors are not available inside precompiled script plugins.
@@ -31,4 +32,9 @@ tasks.withType<Test>().configureEach {
 
 jacoco {
 	toolVersion = catalog.findVersion("jacoco").get().requiredVersion
+}
+
+// The architecture tests also check test code, so each module exposes its compiled tests.
+configurations.consumable("testClassesElements") {
+	outgoing.artifact(tasks.compileTestJava.flatMap { it.destinationDirectory })
 }
