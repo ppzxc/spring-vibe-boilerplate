@@ -1,3 +1,4 @@
+/// Registers the services as beans.
 @NullMarked
 package io.github.ppzxc.boilerplate.application.autoconfigure;
 

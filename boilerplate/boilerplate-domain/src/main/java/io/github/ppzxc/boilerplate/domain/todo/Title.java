@@ -10,6 +10,7 @@ public record Title(String value) {
 
     /// Checks the title.
     ///
+    /// @param value the text
     /// @throws IllegalArgumentException if the text is blank or too long
     public Title {
         if (value.isBlank()) {

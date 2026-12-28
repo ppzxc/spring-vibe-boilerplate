@@ -95,7 +95,9 @@ jobs:
       - env:
           SARIF: ${{ steps.analyze.outputs.sarif-output }}
         run: |
-          jq -r '.runs[].results[] | "\(.ruleId) \(.locations[0].physicalLocation | "\(.artifactLocation.uri):\(.region.startLine)") \(.message.text)"' "$SARIF"/*.sarif > findings.txt
+          jq -r '.runs[].results[] | .locations[0].physicalLocation as $at
+            | "\(.ruleId) \($at.artifactLocation.uri):\($at.region.startLine) \(.message.text)"' \
+            "$SARIF"/*.sarif > findings.txt
           cat findings.txt
           test ! -s findings.txt
 

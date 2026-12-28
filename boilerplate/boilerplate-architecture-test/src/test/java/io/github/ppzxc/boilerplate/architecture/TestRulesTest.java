@@ -9,11 +9,13 @@ import com.tngtech.archunit.base.DescribedPredicate;
 import com.tngtech.archunit.core.domain.JavaAccess;
 import com.tngtech.archunit.core.domain.JavaClass;
 import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.domain.JavaCodeUnit;
 import com.tngtech.archunit.core.domain.JavaMethod;
 import com.tngtech.archunit.junit.AnalyzeClasses;
 import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchCondition;
 import com.tngtech.archunit.lang.ArchRule;
+import com.tngtech.archunit.lang.syntax.ArchRuleDefinition;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
@@ -30,6 +32,13 @@ final class TestRulesTest {
             "not be mixed with JUnit Jupiter annotations",
             method -> Stream.concat(method.getAnnotations().stream(), method.getOwner().getAnnotations().stream())
                     .noneMatch(annotation -> annotation.getRawType().getName().startsWith(JUPITER)));
+
+    private static final DescribedPredicate<JavaCodeUnit> IS_EXCLUDED_WITHOUT_A_REASON = DescribedPredicate.describe(
+            "have @DoNotMutate with a blank reason",
+            method -> method.tryGetAnnotationOfType(Layers.ROOT + ".domain.DoNotMutate")
+                    .flatMap(annotation -> annotation.get("reason"))
+                    .filter(reason -> reason.toString().isBlank())
+                    .isPresent());
 
     @ArchTest
     static final ArchRule PROPERTIES_ARE_NOT_MIXED_WITH_JUPITER = methods()
@@ -60,6 +69,10 @@ final class TestRulesTest {
             .beAnnotatedWith("org.junit.jupiter.api.Disabled")
             .orShould()
             .beAnnotatedWith("net.jqwik.api.Disabled");
+
+    @ArchTest
+    static final ArchRule EXCLUSIONS_FROM_THE_MUTATION_TEST_GIVE_A_REASON =
+            ArchRuleDefinition.noCodeUnits().should(ArchCondition.from(IS_EXCLUDED_WITHOUT_A_REASON));
 
     private TestRulesTest() {}
 

@@ -17,3 +17,11 @@ exclude:
   - name: UnstableApiUsage
     paths:
       - settings.gradle.kts
+  # Gradle generates this file.
+  - name: LongLine
+    paths:
+      - gradlew
+  # It contradicts ClassEscapesItsScope for the body of a request, which a public controller method receives.
+  - name: WeakerAccess
+    paths:
+      - boilerplate/boilerplate-adapter-input-http
