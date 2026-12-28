@@ -8,14 +8,10 @@ import io.github.ppzxc.boilerplate.application.port.output.LoadTodoPort;
 import io.github.ppzxc.boilerplate.domain.todo.Todo;
 import io.github.ppzxc.boilerplate.domain.todo.TodoId;
 
-/// Reads a stored to-do.
 public final class GetTodoService implements GetTodoUseCase {
 
     private final LoadTodoPort loadTodo;
 
-    /// Creates the service.
-    ///
-    /// @param loadTodo loads the to-do
     public GetTodoService(final LoadTodoPort loadTodo) {
         this.loadTodo = loadTodo;
     }

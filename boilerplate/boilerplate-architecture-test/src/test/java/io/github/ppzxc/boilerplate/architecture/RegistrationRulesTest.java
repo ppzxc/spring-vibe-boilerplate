@@ -17,7 +17,6 @@ import java.util.Set;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.context.annotation.ImportCandidates;
 
-/// Checks that every bean is registered. Spring ignores a forgotten bean without an error.
 @AnalyzeClasses(packages = Layers.ROOT, importOptions = DoNotIncludeTests.class)
 final class RegistrationRulesTest {
 

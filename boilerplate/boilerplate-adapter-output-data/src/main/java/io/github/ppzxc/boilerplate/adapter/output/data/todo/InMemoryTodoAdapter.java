@@ -8,7 +8,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
-/// Keeps to-dos in memory.
 public final class InMemoryTodoAdapter implements SaveTodoPort, LoadTodoPort {
 
     private final Map<TodoId, Todo> todos = new ConcurrentHashMap<>();

@@ -21,7 +21,7 @@ val disabledChecks = providers
 tasks.withType<JavaCompile>().configureEach {
 	options.encoding = "UTF-8"
 	// -parameters: Spring resolves unnamed @PathVariable and @RequestParam from parameter names.
-	options.compilerArgs.addAll(listOf("-parameters", "-Xlint:all", "-Xdoclint:all,-missing", "-Werror", "-Xmaxwarns", "10000"))
+	options.compilerArgs.addAll(listOf("-parameters", "-Xlint:all", "-Werror", "-Xmaxwarns", "10000"))
 	options.errorprone {
 		// Every check is at least a warning, and -Werror makes every warning fail the build.
 		allDisabledChecksAsWarnings = true

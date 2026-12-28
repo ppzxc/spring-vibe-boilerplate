@@ -12,14 +12,13 @@ private val TOKEN = Regex(
 		"\"\"\"[\\s\\S]*?(?<!\\\\)\"\"\"",
 		"\"[^\"\\\\\\n]*+(?:\\\\.[^\"\\\\\\n]*+)*+\"",
 		"'[^'\\\\\\n]*+(?:\\\\.[^'\\\\\\n]*+)*+'",
-		"(///[^\\n]*)",
 		"(//[^\\n]*|/\\*[\\s\\S]*?\\*/|@[\\w.]*Suppress\\w*Warnings)",
 	).joinToString("|"),
 )
 
 /** Returns the line and the text of every comment and of every annotation that silences a tool. */
 fun findComments(source: String): List<Pair<Int, String>> = TOKEN.findAll(source)
-	.filter { it.groupValues[2].isNotEmpty() }
+	.filter { it.groupValues[1].isNotEmpty() }
 	.map { source.take(it.range.first).count { char -> char == '\n' } + 1 to it.value.lineSequence().first() }
 	.toList()
 

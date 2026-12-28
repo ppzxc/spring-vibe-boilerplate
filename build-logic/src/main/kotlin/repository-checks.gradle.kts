@@ -22,7 +22,7 @@ tasks.cpdCheck {
 
 val checkComments = tasks.register<CheckCommentsTask>("checkComments") {
 	group = "verification"
-	description = "Forbids comments and @SuppressWarnings in the code and the build files of the modules."
+	description = "Forbids comments, Javadoc and @SuppressWarnings in the code and the build files of the modules."
 	sources.from(javaSources, fileTree("boilerplate") { include("*/build.gradle.kts") })
 }
 

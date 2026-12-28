@@ -1,6 +1,5 @@
 package io.github.ppzxc.boilerplate.architecture;
 
-/// The packages of each layer. The first `..` leaves room for a bounded context.
 final class Layers {
 
     static final String ROOT = "io.github.ppzxc.boilerplate";

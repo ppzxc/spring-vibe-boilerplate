@@ -25,3 +25,8 @@ exclude:
   - name: WeakerAccess
     paths:
       - boilerplate/boilerplate-adapter-input-http
+  # An auto-configuration that only imports adapters has no body.
+  - name: EmptyClass
+    paths:
+      - boilerplate/boilerplate-adapter-input-http/src/main/java/io/github/ppzxc/boilerplate/adapter/input/http/HttpAdapterAutoConfiguration.java
+      - boilerplate/boilerplate-adapter-output-data/src/main/java/io/github/ppzxc/boilerplate/adapter/output/data/DataAdapterAutoConfiguration.java

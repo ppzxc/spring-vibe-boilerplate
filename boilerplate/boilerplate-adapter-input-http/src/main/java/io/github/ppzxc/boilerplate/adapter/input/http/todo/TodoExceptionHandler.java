@@ -7,7 +7,6 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-/// Translates application exceptions into HTTP problem responses.
 @RestControllerAdvice
 public final class TodoExceptionHandler {
 

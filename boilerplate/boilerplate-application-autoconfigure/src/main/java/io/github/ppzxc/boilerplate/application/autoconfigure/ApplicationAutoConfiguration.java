@@ -11,7 +11,6 @@ import io.github.ppzxc.boilerplate.application.service.RegisterTodoService;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.context.annotation.Bean;
 
-/// Registers the use cases of the application module.
 @AutoConfiguration
 public final class ApplicationAutoConfiguration {
 

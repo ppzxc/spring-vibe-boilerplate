@@ -64,23 +64,10 @@ self::LocalVariableDeclaration/VariableDeclarator[
   </rule>
 
   <rule ref="category/java/documentation.xml">
-    <!-- The name of a test states the behaviour. -->
+    <!-- They ask for comments, which the task checkComments forbids. -->
     <exclude name="CommentRequired"/>
-    <exclude name="CommentContent"/>
-    <exclude name="CommentSize"/>
-  </rule>
-  <!-- Unfinished work belongs in an issue. -->
-  <rule ref="category/java/documentation.xml/CommentContent">
-    <properties>
-      <property name="forbiddenRegex" value="TODO|FIXME|XXX|HACK"/>
-    </properties>
-  </rule>
-  <!-- The formatter wraps at 120 columns, and Javadoc must list every parameter. -->
-  <rule ref="category/java/documentation.xml/CommentSize">
-    <properties>
-      <property name="maxLines" value="20"/>
-      <property name="maxLineLength" value="120"/>
-    </properties>
+    <exclude name="UncommentedEmptyConstructor"/>
+    <exclude name="UncommentedEmptyMethodBody"/>
   </rule>
 
   <rule ref="category/java/errorprone.xml">

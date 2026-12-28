@@ -20,7 +20,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/// Exposes the to-do use cases over HTTP.
 @RestController
 @RequestMapping("/todos")
 public final class TodoController {
@@ -29,11 +28,6 @@ public final class TodoController {
     private final CompleteTodoUseCase completeTodo;
     private final GetTodoUseCase getTodo;
 
-    /// Creates the controller.
-    ///
-    /// @param registerTodo registers a to-do
-    /// @param completeTodo completes a to-do
-    /// @param getTodo reads a to-do
     public TodoController(
             final RegisterTodoUseCase registerTodo,
             final CompleteTodoUseCase completeTodo,
@@ -43,10 +37,6 @@ public final class TodoController {
         this.getTodo = getTodo;
     }
 
-    /// Registers a to-do.
-    ///
-    /// @param request the to-do to register
-    /// @return an empty response that points to the new to-do
     @PostMapping
     public ResponseEntity<Void> register(@RequestBody final RegisterTodoRequest request) {
         final String title = Objects.requireNonNullElse(request.title(), "");
@@ -54,19 +44,12 @@ public final class TodoController {
         return ResponseEntity.created(URI.create("/todos/" + id)).build();
     }
 
-    /// Completes a to-do.
-    ///
-    /// @param id the identity
     @PostMapping("/{id}/complete")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void complete(@PathVariable final UUID id) {
         completeTodo.complete(new CompleteTodoCommand(id));
     }
 
-    /// Reads a to-do.
-    ///
-    /// @param id the identity
-    /// @return the to-do
     @GetMapping("/{id}")
     public TodoResponse get(@PathVariable final UUID id) {
         final TodoView todo = getTodo.get(new GetTodoQuery(id));

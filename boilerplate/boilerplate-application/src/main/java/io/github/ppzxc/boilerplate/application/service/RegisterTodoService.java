@@ -10,14 +10,10 @@ import io.github.ppzxc.boilerplate.domain.todo.Todo;
 import io.github.ppzxc.boilerplate.domain.todo.TodoId;
 import java.util.UUID;
 
-/// Registers a new to-do and stores it.
 public final class RegisterTodoService implements RegisterTodoUseCase {
 
     private final SaveTodoPort saveTodo;
 
-    /// Creates the service.
-    ///
-    /// @param saveTodo stores the new to-do
     public RegisterTodoService(final SaveTodoPort saveTodo) {
         this.saveTodo = saveTodo;
     }

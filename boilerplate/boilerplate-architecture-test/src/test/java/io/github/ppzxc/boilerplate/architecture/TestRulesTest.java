@@ -21,7 +21,6 @@ import java.util.TreeSet;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-/// Checks the tests of every module.
 @AnalyzeClasses(packages = Layers.ROOT)
 final class TestRulesTest {
 

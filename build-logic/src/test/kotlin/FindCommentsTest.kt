@@ -9,6 +9,11 @@ class FindCommentsTest {
 	}
 
 	@Test
+	fun `documentation is a comment`() {
+		assertEquals(listOf(1 to "/// Adds.", 2 to "/** Adds. */"), findComments("/// Adds.\n/** Adds. */\nint add();"))
+	}
+
+	@Test
 	fun `text that looks like a comment is not one`() {
 		val quotes = "\"\"\""
 		val source = "a(\"http://x /* y */\", \"\\\" // z\", '\"', '/');\nb($quotes\n // text \\$quotes // more\n$quotes);"

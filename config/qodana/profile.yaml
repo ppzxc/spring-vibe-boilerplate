@@ -134,7 +134,7 @@ inspections:
   - inspection: KDocMissingDocumentation
     enabled: false
 
-  # Cannot apply. It waits without a time limit for an external javadoc process, which can block the scan forever. The compiler option -Xdoclint runs the same check.
+  # Cannot apply. It waits without a time limit for an external javadoc process, which can block the scan forever. There is no Javadoc to check.
   - inspection: JavadocHtmlLint
     enabled: false
 
@@ -282,3 +282,7 @@ inspections:
   - inspection: ImplicitNumericConversion
     options:
       ignoreWideningConversions: true
+
+  # It contradicts checkComments, which forbids Javadoc.
+  - inspection: MissingJavadoc
+    enabled: false

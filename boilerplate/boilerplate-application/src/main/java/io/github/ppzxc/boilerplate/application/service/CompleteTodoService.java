@@ -9,16 +9,11 @@ import io.github.ppzxc.boilerplate.application.port.output.SaveTodoPort;
 import io.github.ppzxc.boilerplate.domain.todo.Todo;
 import io.github.ppzxc.boilerplate.domain.todo.TodoId;
 
-/// Completes a stored to-do.
 public final class CompleteTodoService implements CompleteTodoUseCase {
 
     private final LoadTodoPort loadTodo;
     private final SaveTodoPort saveTodo;
 
-    /// Creates the service.
-    ///
-    /// @param loadTodo loads the to-do
-    /// @param saveTodo stores the completed to-do
     public CompleteTodoService(final LoadTodoPort loadTodo, final SaveTodoPort saveTodo) {
         this.loadTodo = loadTodo;
         this.saveTodo = saveTodo;

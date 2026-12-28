@@ -31,7 +31,7 @@ The `todo` sample shows one feature through every layer. Copy its shape. Registe
 - Put a rule in the domain when it holds for every caller. Put coordination in the service.
 - An adapter translates. It does not decide.
 - Return results through ports. Throw only when the caller broke a precondition or the thing does not exist.
-- Write no comments. When code needs an explanation, choose a better name, extract a method or add a test.
+- Write no comments and no Javadoc. When code needs an explanation, choose a better name, extract a method or add a test.
 
 ## Changing the rules
 
