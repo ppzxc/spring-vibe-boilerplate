@@ -1,5 +1,5 @@
-# Every inspection is on. An inspection is off only when it contradicts another enabled rule
-# or cannot apply, and the comment above it gives the reason.
+# Every inspection is on. An inspection is off only when it contradicts another enabled rule, cannot apply,
+# marks normal design as a problem, or repeats a check of PMD or Error Prone. The comment above it gives the reason.
 name: strict
 baseProfile: qodana.recommended
 
