@@ -1,5 +1,5 @@
 plugins {
-	id("core-conventions")
+	id("mutation-conventions")
 }
 
 dependencies {

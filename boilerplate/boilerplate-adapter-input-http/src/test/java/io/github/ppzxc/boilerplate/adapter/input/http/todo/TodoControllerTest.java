@@ -67,6 +67,11 @@ class TodoControllerTest {
     }
 
     @Test
+    void unknownTodoCannotBeCompleted() {
+        assertThat(mvc.post().uri("/todos/{id}/complete", UNKNOWN)).hasStatus(HttpStatus.NOT_FOUND);
+    }
+
+    @Test
     void knownTodoIsReturned() {
         assertThat(mvc.get().uri("/todos/{id}", KNOWN))
                 .hasStatus(HttpStatus.OK)

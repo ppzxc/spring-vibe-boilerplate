@@ -1,4 +1,4 @@
-// Conventions for the pure Java core: the domain and application modules.
+// Mutation test for every module except boot, whose only code starts the application, and the architecture tests.
 plugins {
 	id("java-conventions")
 	id("info.solidsoft.pitest")

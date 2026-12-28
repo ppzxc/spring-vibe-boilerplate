@@ -1,5 +1,5 @@
 #!/bin/sh
-# Checks the git hook for commit messages and the Claude Code hook for dangerous git commands.
+# Checks the git hook for commit messages and the Claude Code hooks for dangerous git commands and rule files.
 cd "$(dirname "$0")/../.." || exit 1
 failed=0
 expect() { [ "$1" = "$2" ] || { echo "expected exit $1 but got $2: $3" >&2; failed=1; }; }
@@ -36,4 +36,30 @@ command 2 'git push -f'
 command 2 'git push origin +main'
 command 2 'git -C dir reset --hard HEAD'
 command 2 'cd x && git clean -fd'
+
+rules() {
+  answer=$(printf '{"tool_input":{"command":"%s"}}' "$2" | sh .claude/hooks/protect-rules.sh)
+  case $answer in *'"permissionDecision":"ask"'*) expect "$1" ask "$2" ;; *) expect "$1" pass "$2" ;; esac
+}
+rules pass 'cat build-logic/build.gradle.kts'
+rules pass 'grep -rn Var config/ 2>&1 | head'
+rules pass 'sed -n 1,5p config/pmd/ruleset.xml'
+rules pass './gradlew :boilerplate-architecture-test:test > /tmp/log 2>&1'
+rules pass './gradlew -p build-logic test > /tmp/log'
+rules pass 'git add build-logic config'
+rules pass 'git config user.name'
+rules pass 'rm -r boilerplate/boilerplate-domain/build'
+rules pass 'cp a ~/.config/x'
+rules ask 'sed -i s/90/10/ build-logic/src/main/kotlin/coverage-conventions.gradle.kts'
+rules ask 'sed -E -i s/a/b/ config/pmd/ruleset.xml'
+rules ask 'echo x > config/errorprone/disabled-checks.properties'
+rules ask 'cat a >> ./build-logic/x'
+rules ask 'cat <<X >\"config/pmd/x\"'
+rules ask 'ls\nrm boilerplate/boilerplate-architecture-test/src/test/java/A.java'
+rules ask 'rm -rf config'
+rules ask 'cd build-logic && echo x > y'
+rules ask 'git checkout main -- config/pmd'
+rules ask 'python3 edit.py config/pmd/ruleset.xml'
+rules ask 'find build-logic -name x -delete'
+rules ask 'echo {} > .claude/settings.json'
 exit $failed

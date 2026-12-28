@@ -6,7 +6,7 @@ class ModuleViolationsTest {
 	@Test
 	fun `a clean module has no violations`() {
 		assertEquals(emptyList(), moduleViolations("app-application", true, setOf("app-domain"), setOf("org.jspecify:jspecify:1.0.1")))
-		assertEquals(emptyList(), moduleViolations("app-adapter-input-http", false, setOf("app-application"), setOf("org.springframework:spring-web:7")))
+		assertEquals(emptyList(), moduleViolations("app-adapter-input-http", true, setOf("app-application"), setOf("org.springframework:spring-web:7")))
 	}
 
 	@Test
@@ -21,7 +21,15 @@ class ModuleViolationsTest {
 
 	@Test
 	fun `an input adapter must not reach the domain or an output adapter`() {
-		assertEquals(2, moduleViolations("app-adapter-input-http", false, setOf("app-domain", "app-adapter-output-data"), emptySet()).size)
+		assertEquals(2, moduleViolations("app-adapter-input-http", true, setOf("app-domain", "app-adapter-output-data"), emptySet()).size)
+	}
+
+	@Test
+	fun `every module with logic needs the mutation test`() {
+		listOf("app-domain", "app-application", "app-application-autoconfigure", "app-adapter-input-http", "app-adapter-output-data")
+			.forEach { assertEquals(1, moduleViolations(it, false, emptySet(), emptySet()).size, it) }
+		listOf("app-boot", "app-architecture-test")
+			.forEach { assertEquals(emptyList(), moduleViolations(it, false, emptySet(), emptySet()), it) }
 	}
 
 	@Test

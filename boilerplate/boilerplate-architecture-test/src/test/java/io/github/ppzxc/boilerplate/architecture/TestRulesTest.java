@@ -10,6 +10,7 @@ import com.tngtech.archunit.core.domain.JavaAccess;
 import com.tngtech.archunit.core.domain.JavaClass;
 import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.domain.JavaMethod;
+import com.tngtech.archunit.core.domain.properties.HasAnnotations;
 import com.tngtech.archunit.junit.AnalyzeClasses;
 import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchCondition;
@@ -43,6 +44,16 @@ final class TestRulesTest {
             .areAnnotatedWith(PROPERTY)
             .should(ArchCondition.from(HAS_NO_JUPITER_ANNOTATION))
             .because("jqwik silently skips such a property");
+
+    @ArchTest
+    static final ArchRule PROPERTIES_KEEP_THE_DEFAULT_TRIES = noMethods()
+            .should(ArchCondition.from(setsTries(PROPERTY)))
+            .because("the build sets the number of tries for every property");
+
+    @ArchTest
+    static final ArchRule CLASSES_KEEP_THE_DEFAULT_TRIES = noClasses()
+            .should(ArchCondition.from(setsTries("net.jqwik.api.PropertyDefaults")))
+            .because("the build sets the number of tries for every property");
 
     @ArchTest
     static final ArchRule PROPERTIES_RECEIVE_THEIR_DATA = noClasses()
@@ -93,6 +104,14 @@ final class TestRulesTest {
                 .as("domain types used by a @Property test")
                 .isNotEmpty()
                 .containsAll(domainTypes);
+    }
+
+    private static DescribedPredicate<HasAnnotations<?>> setsTries(final String annotation) {
+        return DescribedPredicate.describe(
+                "set the tries of @" + annotation,
+                element -> element.tryGetAnnotationOfType(annotation)
+                        .filter(found -> found.hasExplicitlyDeclaredProperty("tries"))
+                        .isPresent());
     }
 
     private static Stream<JavaClass> usedTypes(final JavaMethod property) {

@@ -1,4 +1,5 @@
 plugins {
+	id("mutation-conventions")
 	id("spring-conventions")
 }
 

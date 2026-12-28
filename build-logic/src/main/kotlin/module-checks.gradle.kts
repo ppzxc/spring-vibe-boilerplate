@@ -5,9 +5,9 @@ plugins {
 
 val checkModule = tasks.register<CheckModuleTask>("checkModule") {
 	group = "verification"
-	description = "Checks the module name, its project dependencies and the external libraries of the core."
+	description = "Checks the module name, its project dependencies, its mutation test and the external libraries of the core."
 	moduleName = project.name
-	usesCoreConventions = provider { pluginManager.hasPlugin("core-conventions") }
+	usesMutationConventions = provider { pluginManager.hasPlugin("mutation-conventions") }
 	projectDependencies = provider {
 		listOf("api", "implementation", "compileOnly", "compileOnlyApi", "runtimeOnly")
 			.mapNotNull { configurations.findByName(it) }

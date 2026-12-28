@@ -10,7 +10,7 @@ abstract class CheckModuleTask : DefaultTask() {
 	abstract val moduleName: Property<String>
 
 	@get:Input
-	abstract val usesCoreConventions: Property<Boolean>
+	abstract val usesMutationConventions: Property<Boolean>
 
 	@get:Input
 	abstract val projectDependencies: SetProperty<String>
@@ -22,7 +22,7 @@ abstract class CheckModuleTask : DefaultTask() {
 	fun check() {
 		val violations = moduleViolations(
 			moduleName.get(),
-			usesCoreConventions.get(),
+			usesMutationConventions.get(),
 			projectDependencies.get(),
 			externalLibraries.get(),
 		)
@@ -32,14 +32,14 @@ abstract class CheckModuleTask : DefaultTask() {
 	}
 }
 
-private enum class ModuleKind(pattern: String, allowedDependencies: String, val pure: Boolean = false) {
+private enum class ModuleKind(pattern: String, allowedDependencies: String, val pure: Boolean = false, val mutationTested: Boolean = true) {
 	DOMAIN(".+-domain", "", pure = true),
 	APPLICATION(".+-application", ".+-domain", pure = true),
 	APPLICATION_AUTOCONFIGURE(".+-application-autoconfigure", ".+-application"),
 	INPUT_ADAPTER(".+-adapter-input-[a-z0-9]+", ".+-application"),
 	OUTPUT_ADAPTER(".+-adapter-output-[a-z0-9]+", ".+-(application|domain)"),
-	BOOT(".+-boot", ".+-(application-autoconfigure|adapter-(input|output)-[a-z0-9]+)"),
-	ARCHITECTURE_TEST(".+-architecture-test", ""),
+	BOOT(".+-boot", ".+-(application-autoconfigure|adapter-(input|output)-[a-z0-9]+)", mutationTested = false),
+	ARCHITECTURE_TEST(".+-architecture-test", "", mutationTested = false),
 	;
 
 	val moduleName = Regex(pattern)
@@ -48,7 +48,7 @@ private enum class ModuleKind(pattern: String, allowedDependencies: String, val 
 
 fun moduleViolations(
 	module: String,
-	usesCoreConventions: Boolean,
+	usesMutationConventions: Boolean,
 	projectDependencies: Set<String>,
 	externalLibraries: Set<String>,
 ): List<String> {
@@ -59,7 +59,7 @@ fun moduleViolations(
 		violations += externalLibraries
 			.filterNot { it.startsWith("org.jspecify:jspecify:") }
 			.map { "It is pure Java and must not use $it. Declare an output port and put the library in an adapter." }
-		if (!usesCoreConventions) violations += "It must apply the core-conventions plugin."
 	}
+	if (kind.mutationTested && !usesMutationConventions) violations += "It must apply the mutation-conventions plugin."
 	return violations
 }
